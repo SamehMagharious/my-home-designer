@@ -1,0 +1,23 @@
+[
+ {
+  "id": "roof",
+  "title": "Roof",
+  "version": "4b509bfa",
+  "ready": true,
+  "canUndo": false
+ },
+ {
+  "id": "first",
+  "title": "First floor",
+  "version": "89ed9054",
+  "ready": true,
+  "canUndo": false
+ },
+ {
+  "id": "second",
+  "title": "Second floor",
+  "version": "7fdcc609",
+  "ready": true,
+  "canUndo": false
+ }
+]

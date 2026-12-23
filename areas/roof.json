@@ -1,0 +1,70 @@
+{
+ "areas": [
+  {
+   "id": "kitchenette",
+   "title": "Kitchenette",
+   "zones": [
+    "Kitchenette"
+   ],
+   "options": [
+    "tv"
+   ],
+   "finishes": [
+    "cabinets",
+    "worktop",
+    "seats",
+    "floor"
+   ]
+  },
+  {
+   "id": "passage",
+   "title": "Passage",
+   "zones": [
+    "Passage"
+   ],
+   "options": [],
+   "finishes": [
+    "floor",
+    "planters"
+   ]
+  },
+  {
+   "id": "lounge",
+   "title": "Lounge",
+   "zones": [
+    "Raised lounge",
+    "Hanging bed"
+   ],
+   "options": [
+    "lounge"
+   ],
+   "finishes": [
+    "wall",
+    "seats",
+    "accent",
+    "deck",
+    "pergola",
+    "pots"
+   ]
+  },
+  {
+   "id": "terrace",
+   "title": "Terrace by the office",
+   "zones": [
+    "terrace",
+    "Water corner"
+   ],
+   "options": [
+    "terrace"
+   ],
+   "finishes": [
+    "seats",
+    "accent",
+    "stone",
+    "planters",
+    "pots",
+    "floor"
+   ]
+  }
+ ]
+}

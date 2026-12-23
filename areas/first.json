@@ -1,0 +1,116 @@
+{
+ "areas": [
+  {
+   "id": "living",
+   "title": "Living room",
+   "zones": [
+    "Living room"
+   ],
+   "options": [
+    "living",
+    "chandelier",
+    "sconces"
+   ],
+   "finishes": [
+    "sofa",
+    "accent",
+    "drapes",
+    "rug",
+    "mural",
+    "metal",
+    "wall",
+    "floor"
+   ]
+  },
+  {
+   "id": "dining",
+   "title": "Dining room",
+   "zones": [
+    "Dining room"
+   ],
+   "options": [
+    "dining",
+    "chandelier",
+    "sconces"
+   ],
+   "finishes": [
+    "chairs",
+    "accent",
+    "drapes",
+    "rug",
+    "metal",
+    "stone",
+    "wall",
+    "floor"
+   ]
+  },
+  {
+   "id": "stairs",
+   "title": "Stair hall",
+   "zones": [
+    "Stair hall"
+   ],
+   "options": [
+    "stairs",
+    "tvwall"
+   ],
+   "finishes": [
+    "wood",
+    "stone",
+    "metal",
+    "accent",
+    "wall",
+    "floor"
+   ]
+  },
+  {
+   "id": "coffee",
+   "title": "Coffee corner",
+   "zones": [
+    "Coffee corner"
+   ],
+   "options": [
+    "tvwall"
+   ],
+   "finishes": [
+    "brick",
+    "cabs",
+    "wood",
+    "stone",
+    "metal",
+    "wall",
+    "floor"
+   ]
+  },
+  {
+   "id": "kitchen",
+   "title": "Kitchen",
+   "zones": [
+    "Kitchen"
+   ],
+   "options": [],
+   "finishes": [
+    "cabs",
+    "wood",
+    "stone",
+    "wall",
+    "floor"
+   ]
+  },
+  {
+   "id": "hall",
+   "title": "Entrance hall",
+   "zones": [
+    "Entrance hall"
+   ],
+   "options": [],
+   "finishes": [
+    "wood",
+    "stone",
+    "metal",
+    "wall",
+    "floor"
+   ]
+  }
+ ]
+}

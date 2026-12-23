@@ -1,0 +1,136 @@
+{
+ "areas": [
+  {
+   "id": "living",
+   "title": "Living area and coffee bar",
+   "zones": [
+    "Living area"
+   ],
+   "options": [
+    "chandelier"
+   ],
+   "finishes": [
+    "sofa",
+    "cushion",
+    "slats",
+    "ldrapes",
+    "lrug",
+    "bar",
+    "table",
+    "lwall",
+    "lfloor"
+   ]
+  },
+  {
+   "id": "corridor",
+   "title": "Corridor",
+   "zones": [
+    "Corridor"
+   ],
+   "options": [],
+   "finishes": [
+    "lwall",
+    "lfloor"
+   ]
+  },
+  {
+   "id": "master",
+   "title": "Master bedroom",
+   "zones": [
+    "Master bedroom"
+   ],
+   "options": [],
+   "finishes": [
+    "head",
+    "accent",
+    "duvet",
+    "mdrapes",
+    "mrug",
+    "mmetal",
+    "mwall",
+    "mfloor"
+   ]
+  },
+  {
+   "id": "dressing",
+   "title": "Dressing",
+   "zones": [
+    "Dressing"
+   ],
+   "options": [],
+   "finishes": [
+    "cabin",
+    "dbench",
+    "accent",
+    "mwall",
+    "mfloor"
+   ]
+  },
+  {
+   "id": "bath",
+   "title": "Master bathroom",
+   "zones": [
+    "Master bathroom"
+   ],
+   "options": [],
+   "finishes": [
+    "bvan",
+    "bwall",
+    "bfloor",
+    "bmetal"
+   ]
+  },
+  {
+   "id": "mainbath",
+   "title": "Main bathroom",
+   "zones": [
+    "Main bathroom"
+   ],
+   "options": [
+    "mainbath"
+   ],
+   "finishes": [
+    "cwall",
+    "cstone",
+    "cfloor",
+    "ccab",
+    "cmetal"
+   ]
+  },
+  {
+   "id": "larger",
+   "title": "Larger room",
+   "zones": [
+    "Larger room"
+   ],
+   "options": [],
+   "finishes": [
+    "ghead",
+    "gaccent",
+    "gdrapes",
+    "grug",
+    "gdesk",
+    "gwall",
+    "gfloor"
+   ]
+  },
+  {
+   "id": "smaller",
+   "title": "Smaller room",
+   "zones": [
+    "Smaller room"
+   ],
+   "options": [],
+   "finishes": [
+    "kbed",
+    "kpaint",
+    "kthrow",
+    "kdrapes",
+    "krug",
+    "kward",
+    "kwall",
+    "kfloor"
+   ]
+  }
+ ]
+}
