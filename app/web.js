@@ -13,7 +13,7 @@ const api = {
 export const post = async (p, b = {}) => { if (!api[p]) throw new Error('This works in the Mac app only.'); return api[p](b); };
 export function events() {
   const e = { addEventListener: (t, f) => (heard[t] ||= []).push(f) };
-  fetch('floors.json', { cache: 'no-cache' }).then(r => r.json()).then(floors => { tell('designs', read()); tell('state', { floors, chat: [], queue: [], claude: { ok: true }, job: null }); }).catch(() => e.onerror?.());
+  fetch('floors.json', { cache: 'no-cache' }).then(r => r.json()).then(floors => { tell('designs', read()); tell('state', { floors, chat: [], queue: [], claude: { ok: true }, jobs: [] }); }).catch(() => e.onerror?.());
   addEventListener('storage', x => x.key === KEY && tell('designs', read())); return e;
 }
 

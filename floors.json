@@ -75,7 +75,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "7ba7d101",
+  "version": "f6b68963",
   "ready": true,
   "canUndo": false,
   "first": [
@@ -212,7 +212,7 @@
  {
   "id": "second",
   "title": "Second floor",
-  "version": "604ebe46",
+  "version": "7d7dc2b0",
   "ready": true,
   "canUndo": false,
   "first": [
@@ -294,7 +294,7 @@
    "floors/second/data/t_marble_grey.webp?v=dbf56678",
    "floors/second/data/t_oakwood.webp?v=0979c8cc",
    "floors/second/data/t_oakwood_n.webp?v=0ffa6ff2",
-   "floors/second/data/g_mbed_wall.bin.gz?v=26aebc73",
+   "floors/second/data/g_mbed_wall.bin.gz?v=b5c9c018",
    "floors/second/data/t_art_dunes.webp?v=812895df",
    "floors/second/data/g_mpicture.bin.gz?v=62c0f795",
    "floors/second/data/t_arches.webp?v=7ac7deec",
@@ -358,7 +358,7 @@
    "floors/second/data/t_rug_lines_n.webp?v=d2815934",
    "floors/second/data/g_s_lamp.bin.gz?v=c0579893",
    "floors/second/data/g_s_drapes.bin.gz?v=927ab8c6",
-   "floors/second/data/light__base__day.pack?v=8d361916"
+   "floors/second/data/light__base__day.pack?v=b1719867"
   ]
  }
 ]

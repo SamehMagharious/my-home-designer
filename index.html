@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My Home Designer</title><meta name="description" content="Walk through a home in 3D and try designs, finishes and colours on every floor, by day, dusk or night."><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="My Home Designer"><meta property="og:description" content="Walk through a home in 3D and try designs, finishes and colours on every floor, by day, dusk or night."><meta property="og:url" content="https://samehmagharious.github.io/my-home-designer/"><meta property="og:image" content="https://samehmagharious.github.io/my-home-designer/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b191b'/%3E%3Cpath d='M4 16L10 9l6 7 6-7 6 7M6 15v10h20V15M16 16v9' stroke='%23ffc27a' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app/app.css?v=9331d484"></head><body>
+<link rel="stylesheet" href="app/app.css?v=645e6bdc"></head><body>
 <aside id="chat" aria-label="Ask for changes" hidden>
   <header><h2>Ask for changes</h2><button id="closeChat" class="icon" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div id="signin" hidden></div>
   <div id="log" role="log" aria-live="polite"></div>
-  <form id="ask"><div id="pics"></div><textarea id="text" rows="3" aria-label="What would you like to change?"></textarea>
-    <div class="line"><button type="button" id="attach" class="icon" aria-label="Attach a picture" title="Attach a picture"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></button><span id="about"></span><button id="sendBtn" class="main">Send</button></div><input id="pick" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></form>
+  <form id="ask"><p id="selectHelp" hidden>Click a thing, or drag a box around an area. Right-drag to look around. Esc when you are done.</p><div id="refs" role="list" aria-label="Selected in the view"></div><div id="pics"></div><textarea id="text" rows="3" aria-label="What would you like to change?"></textarea>
+    <div class="line"><button type="button" id="attach" class="icon" aria-label="Attach a picture" title="Attach a picture"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></button><button type="button" id="select" class="icon" aria-pressed="false" aria-label="Select something in the view" title="Select something in the view"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M4 16v4h4M11 11l9 3.500-4 1.500-1.500 4z"/></svg></button><span id="about"></span><button id="sendBtn" class="main">Send</button></div><input id="pick" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></form>
 </aside>
 <main id="stage"><div id="frames"></div>
   <div id="top"><div id="where"><button id="room" aria-expanded="false" aria-controls="rooms"><span id="roomName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></div>
@@ -25,4 +25,4 @@
   <button id="showAll" hidden aria-label="Show controls" title="Show controls (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></svg></button>
   <div id="toast" role="status"></div>
 </main>
-<script type="module" src="app/app.js?v=46509db4"></script></body></html>
+<script type="module" src="app/app.js?v=f07f2ba6"></script></body></html>
