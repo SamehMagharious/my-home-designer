@@ -75,7 +75,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "3601d46c",
+  "version": "94cfc8dd",
   "ready": true,
   "canUndo": false,
   "first": [
@@ -204,7 +204,7 @@
    "floors/first/data/g_coffee_lamp.bin.gz?v=8f265087",
    "floors/first/data/g_stair_wall.bin.gz?v=5ebdffc9",
    "floors/first/data/g_stairs_piano.bin.gz?v=5a26d2bd",
-   "floors/first/data/light__base__day.pack?v=18e3f994"
+   "floors/first/data/light__base__day.pack?v=e9e6ee20"
   ]
  },
  {
