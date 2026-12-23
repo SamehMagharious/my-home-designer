@@ -8,6 +8,7 @@
    ],
    "options": [
     "living",
+    "tvwall",
     "chandelier",
     "sconces"
    ],
@@ -16,6 +17,7 @@
     "accent",
     "drapes",
     "rug",
+    "wood",
     "mural",
     "metal",
     "wall",
@@ -55,6 +57,7 @@
     "tvwall"
    ],
    "finishes": [
+    "steps",
     "wood",
     "stone",
     "metal",
@@ -78,6 +81,7 @@
     "wood",
     "stone",
     "metal",
+    "accent",
     "wall",
     "floor"
    ]
@@ -90,9 +94,8 @@
    ],
    "options": [],
    "finishes": [
-    "cabs",
-    "wood",
-    "stone",
+    "kitchen",
+    "doors",
     "wall",
     "floor"
    ]
@@ -108,7 +111,22 @@
     "wood",
     "stone",
     "metal",
+    "doors",
     "wall",
+    "floor"
+   ]
+  },
+  {
+   "id": "bath",
+   "title": "Guest bathroom",
+   "zones": [
+    "Guest bathroom",
+    "Lobby"
+   ],
+   "options": [],
+   "finishes": [
+    "doors",
+    "metal",
     "floor"
    ]
   }
