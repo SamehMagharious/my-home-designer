@@ -35,7 +35,7 @@ function place2() {
   if (narrow() && ui.rooms) ui.right = '';
   const top = $('#top').offsetTop + $('#top').offsetHeight + 10; $('#stage').style.setProperty('--under', top + 'px'); document.body.classList.toggle('clean', ui.clean); if (picking && (ui.clean || !canSelect())) select(false); $('#showAll').hidden = !ui.clean;
   $('#designs').hidden = ui.right !== 'saved'; $('#rooms').hidden = !ui.rooms; $('#room').setAttribute('aria-expanded', ui.rooms); $('#saved').setAttribute('aria-expanded', ui.right === 'saved'); for (const [b, on] of [['#tOptions', ui.right === 'options'], ['#tMap', ui.map], ['#tPad', ui.pad]]) $(b).setAttribute('aria-pressed', on);
-  const d = cur?.contentDocument; if (!d) return; d.documentElement.style.setProperty('--under', top + 'px'); const v = d.querySelector('#map').viewBox.baseVal, base = v.width < v.height ? 178 : 290, room = innerHeight - top - 230; d.querySelector('#mapbox').style.width = Math.round(Math.max(96, Math.min(base, narrow() ? innerWidth - 214 : base, room * v.width / v.height + 22))) + 'px'; for (const [k, on] of [['opt', ui.right === 'options'], ['map', ui.map], ['pad', ui.pad], ['clean', ui.clean]]) d.body.classList.toggle('th-' + k, on);
+  const d = cur?.contentDocument; if (!d) return; d.documentElement.style.setProperty('--under', top + 'px'); const v = d.querySelector('#map').viewBox.baseVal, base = v.width < v.height ? 178 : 290, room = innerHeight - top - 230; d.querySelector('#mapbox').style.width = Math.round(Math.max(96, Math.min(base, !narrow() ? base : innerWidth <= 900 ? innerWidth - 214 : ui.right ? $('#stage').clientWidth - 318 : base, /* beside a wide chat the plan makes room for the options */ room * v.width / v.height + 22))) + 'px'; for (const [k, on] of [['opt', ui.right === 'options'], ['map', ui.map], ['pad', ui.pad], ['clean', ui.clean]]) d.body.classList.toggle('th-' + k, on);
 }
 const set = v => { Object.assign(ui, v); if (narrow()) { if (v.right) ui.rooms = false; if (v.rooms) ui.right = ''; } keep('ui', { right: ui.right === 'saved' ? ui.back : ui.right, map: ui.map, pad: ui.pad }); place2(); };
 const clean = on => { set({ clean: on, rooms: false }); if (on) toast(matchMedia('(pointer:coarse)').matches ? 'Tap the eye to bring the controls back' : 'Press H, or the eye, to bring the controls back'); cur?.contentWindow.focus(); };
@@ -131,6 +131,17 @@ $('#select').onclick = () => select(!picking);
 const pics = []; const chatting = () => !$('#chat').hidden;
 function openChat(o) { $('#chat').hidden = !o; document.body.classList.toggle('chatting', o); $('#openChat').setAttribute('aria-expanded', o); keep('chat', o); if (!o) select(false); pickers.get(cur)?.show(o); place2(); if (o) { $('#dot').hidden = true; drawChat(); $('#log').scrollTop = 1e9; $('#text').focus(); } else cur?.contentWindow.focus(); }
 $('#openChat').onclick = () => openChat(!chatting()); $('#progress').onclick = () => openChat(true); $('#closeChat').onclick = () => openChat(false);
+{ // the chat's edge: drag, arrow keys, double-click for the usual width; the limits are in app.css, so the view always keeps its room
+  const edge = $('#chatEdge'), box = $('#chat'), log = $('#log'), root = document.documentElement.style; let from = null, next = 0;
+  const tell = () => { const w = Math.round(box.offsetWidth); if (w) edge.setAttribute('aria-valuenow', w); return w; };
+  const size = w => { const low = log.scrollHeight - log.scrollTop - log.clientHeight < 40; w ? root.setProperty('--chat', w + 'px') : root.removeProperty('--chat'); if (low) log.scrollTop = 1e9; return tell(); };
+  edge.setAttribute('aria-valuemin', 300); edge.setAttribute('aria-valuemax', 720); if (keep('chatWidth')) size(keep('chatWidth'));
+  edge.onpointerdown = e => { if (e.button) return; e.preventDefault(); edge.setPointerCapture(e.pointerId); from = { x: e.clientX, w: box.offsetWidth }; document.body.classList.add('sizing'); };
+  edge.onpointermove = e => { if (!from) return; const w = from.w + e.clientX - from.x; cancelAnimationFrame(next); next = requestAnimationFrame(() => size(Math.max(300, w))); from.moved = true; };
+  edge.onlostpointercapture = () => { if (!from) return; const moved = from.moved; from = null; document.body.classList.remove('sizing'); if (moved) requestAnimationFrame(() => keep('chatWidth', tell())); };
+  edge.ondblclick = () => { size(0); keep('chatWidth', 0); };
+  edge.onkeydown = e => { const d = { ArrowLeft: -24, ArrowRight: 24 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); keep('chatWidth', size(Math.max(300, box.offsetWidth + d))); };
+}
 const about = () => { const f = S?.floors.find(x => x.id === floor); $('#about').textContent = f ? `About: ${f.title}${area ? ', ' + area.title.toLowerCase() : ''}` : ''; $('#text').placeholder = floor && refs[floor]?.length ? `What would you like to change about ${refs[floor].map(r => r.n).join(', ').replace(/, (\d+)$/, ' and $1')}?` : area ? `For example: add another colour in the ${area.title.toLowerCase()}` : 'What would you like to change?'; };
 const jobs = () => S.jobs || (S.job ? [{ ...S.job, message: S.chat.find(m => m.status === 'working')?.id }] : []); // S.job: the program from before requests ran side by side, until the app is opened again
 const dress2 = t => t.replace(/^\s*SHOW\s+\S.*$/m, '').trim();
