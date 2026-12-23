@@ -15,13 +15,18 @@ async function choose(c, a = api(cur)) {
   const I = a.world.info, lost = []; for (const g in I.options) { const v = c.options?.[g] ?? I.options[g][0]; if (I.options[g].includes(v)) { if (a.world.choice[g] !== v) await a.setOption(g, v); } else { lost.push(I.names[g].title); await a.setOption(g, I.options[g][0]); } }
   for (const x of I.finishes) { const n = c.finishes?.[x.key]; let i = n == null ? 0 : x.choices.findIndex(q => q.name === n); if (i < 0) { lost.push(x.title); i = 0; } if ((a.world.finish[x.key] || 0) !== i) await a.setFinish(x.key, i); } await paints.get(a)?.load(c.own); return lost;
 }
+/* a phone closes a page that holds two floors at once: there the old floor goes before the new one comes */
+const phone = matchMedia('(pointer:coarse)').matches;
+function drop(f) { if (!f) return; try { const a = api(f); if (a) { a.renderer.setAnimationLoop(null); a.renderer.forceContextLoss(); } else f.contentDocument.querySelector('#view').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext(); } catch {} f.remove(); } // a page that did not load cannot be read: it is only removed
+function failed(id, version, place) { const b = node('button', 'main', 'Try again'), e = node('div', '', 'This floor did not load.'); e.id = 'failed'; b.onclick = () => { e.remove(); show(id, version, place); }; e.append(b); $('#stage').append(e); }
 async function show(id, version, place) {
+  $('#failed')?.remove(); if (phone) { place ||= last[id]; if ($('#frames').childNodes.length && !await clear(id)) return; }
   const mine = loading = {}, f = node('iframe'); f.title = S.floors.find(x => x.id === id).title; f.src = `floors/${id}/index.html?v=${version}`; f.allow = 'clipboard-write'; $('#frames').append(f); if (!cur) f.classList.add('on');
-  for (let t0 = Date.now(); !f.contentDocument?.body?.classList.contains('ready') || !api(f);) { if (loading !== mine) return f.remove(); if (Date.now() - t0 > 90000) { f.remove(); loading = null; return toast('This floor did not load. Reload the window to try again.'); } await new Promise(r => setTimeout(r, 40)); }
+  for (let t0 = Date.now(); !f.contentDocument?.body?.classList.contains('ready') || !api(f);) { if (loading !== mine) return drop(f); if (Date.now() - t0 > 90000) { drop(f); loading = null; return cur ? toast('This floor did not load. Reload the window to try again.') : failed(id, version, place); } await new Promise(r => setTimeout(r, 40)); }
   const a = api(f), p = place || last[id]; paints.set(a, colours(a)); f.dataset.id = id; f.dataset.version = version;
   if (p) { await choose(p.choices, a); if (p.time !== a.state.time) await a.setTime(p.time); Object.assign(a.me, { x: p.x, y: p.y, z: p.z, yaw: p.yaw, pitch: p.pitch }); if (p.mode === 'overview') a.setMode('overview'); }
-  await dress(f, id); if (loading !== mine) return f.remove(); await new Promise(r => setTimeout(r, 120)); const old = cur; cur = f; f.classList.add('on'); loading = null; floor = id; keep('floor', id);
-  if (old) { old.classList.remove('on'); setTimeout(() => { try { api(old).renderer.setAnimationLoop(null); api(old).renderer.forceContextLoss(); } catch {} old.remove(); }, 300); } pin = p?.pin || ''; zoneSeen = null; listRooms(); follow(); draw(); place2(); setTimeout(original, 600); clearTimeout(window.aheadT); window.aheadT = setTimeout(async () => { const d = f.contentDocument; while (cur === f && d.body.dataset.all !== "ready") await new Promise(r => setTimeout(r, 500)); if (cur === f) ahead(S.floors, id); }, 3000); f.contentWindow.focus();
+  await dress(f, id); if (loading !== mine) return drop(f); await new Promise(r => setTimeout(r, 120)); const old = cur; cur = f; f.classList.add('on'); loading = null; floor = id; keep('floor', id);
+  if (old) { old.classList.remove('on'); setTimeout(() => drop(old), 300); } pin = p?.pin || ''; zoneSeen = null; listRooms(); follow(); draw(); place2(); setTimeout(original, 600); clearTimeout(window.aheadT); window.aheadT = setTimeout(async () => { const d = f.contentDocument; while (cur === f && d.body.dataset.all !== "ready") await new Promise(r => setTimeout(r, 500)); if (cur === f) ahead(S.floors, id); }, 3000); f.contentWindow.focus();
 }
 /* ---------- controls: the app places everything, a floor page only draws its own parts where it is told ---------- */
 const narrow = () => $('#stage').clientWidth <= 760, ui = { right: innerWidth > 900 ? 'options' : '', map: innerWidth > 900, pad: true, ...keep('ui'), rooms: false, clean: false, back: '' };
@@ -38,10 +43,11 @@ const keyed = e => { if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.tar
 addEventListener('keydown', keyed); new ResizeObserver(() => place2()).observe($('#top')); addEventListener('resize', () => place2());
 function whereNow() { const d = cur?.contentDocument, a = api(cur); if (!d || !a) return; const t = a.state.mode === 'overview' ? 'Overview' : d.querySelector('#zone')?.textContent || ''; if ($('#roomName').textContent !== t) $('#roomName').textContent = t; }
 function listRooms() { const L = [...cur.contentDocument.querySelectorAll('#rooms button')]; $('#rooms').replaceChildren(...L.map(b => { const n = node('button', '', b.textContent); n.onclick = () => { if (api(cur).state.mode === 'overview') api(cur).setMode('walk'); b.click(); set({ rooms: false }); cur.contentWindow.focus(); }; return n; })); $('#room').classList.toggle('plain', !L.length); if (!L.length) ui.rooms = false; whereNow(); }
-function go(id) { if (id === floor && !loading) return; const f = S.floors.find(x => x.id === id); if (!f?.ready) return; if (cur) last[floor] = where(); $('#designs').hidden || openDesigns(false); show(id, f.version); }
+function go(id) { if (id === floor && (loading ? !cur : cur)) return; const f = S.floors.find(x => x.id === id); if (!f?.ready) return; if (cur) last[floor] = where(); keep('floor', id); $('#designs').hidden || openDesigns(false); show(id, f.version); }
 
 /* ---------- options of the area you are standing in ---------- */
 let areas = [], pin = '', zoneSeen = null, zoneSince = 0, area = null;
+async function clear(id) { const mine = loading = {}; set({ rooms: false }); if (ui.right === 'saved') openDesigns(false); cur = null; floor = id; area = null; zoneSeen = null; $('#rooms').replaceChildren(); $('#room').classList.add('plain'); $('#roomName').textContent = S.floors.find(x => x.id === id).title; draw(); [...document.querySelectorAll('#frames iframe')].forEach(drop); await new Promise(r => setTimeout(r, 350)); return loading === mine; }
 async function dress(f, id) {
   const d = f.contentDocument; areas = (await fetch(`areas/${id}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => ({ areas: [] }))).areas;
   const st = d.createElement('style'); st.textContent = `#place,#hide,#fold,#options .acts,.th-off{display:none!important}
@@ -108,7 +114,7 @@ function listDesigns() {
     acts.append(icon('pen', `Rename ${d.name}`, () => { const i = node('input', 'rename'); i.value = d.name; i.maxLength = 60; i.setAttribute('aria-label', 'New name'); r.replaceChildren(i); r.style.display = 'flex'; i.focus(); i.select(); let over = false; const end = async ok => { if (over) return; over = true; if (ok && i.value.trim() && i.value.trim() !== d.name) try { await post('/api/designs', { id: d.id, floor, name: i.value }); } catch (e) { $('#saveNote').textContent = e.message; } listDesigns(); }; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); end(true); } if (e.key === 'Escape') { e.stopPropagation(); end(false); } }; i.onblur = () => end(true); }),
       icon('bin', `Delete ${d.name}`, () => { const q = node('span', '', `Delete “${d.name}”?`), y = node('button', 'link', 'Delete'), n = node('button', 'link', 'Keep'); q.style.flex = 1; r.style.cssText = 'display:flex;gap:14px;min-height:66px;padding-left:12px'; r.replaceChildren(q, y, n); y.onclick = () => post('/api/designs/delete', { id: d.id }).catch(e => toast(e.message)); n.onclick = listDesigns; n.focus(); })); r.append(acts); L.append(r); } mark();
 }
-$('#saved').onclick = () => openDesigns($('#designs').hidden);
+$('#saved').onclick = () => cur && openDesigns($('#designs').hidden);
 $('#saveForm').onsubmit = async e => { e.preventDefault(); if (!cur) return; const name = $('#name').value.trim() || $('#name').placeholder; try { await post('/api/designs', { floor, name, choices: choices(), picture: await picture() }); $('#name').value = ''; $('#name').placeholder = nextName(); $('#saveNote').textContent = `Saved as “${name}”`; } catch (x) { $('#saveNote').textContent = x.message; } };
 
 /* ---------- chat ---------- */

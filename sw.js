@@ -1,4 +1,4 @@
-// Keeps the floors on this device, so a second visit opens at once. Build 1fe2ac8b
+// Keeps the floors on this device, so a second visit opens at once. Build b1020253
 const BOX = 'home-designer';
 addEventListener('install', () => skipWaiting());
 addEventListener('activate', e => e.waitUntil((async () => { await clients.claim(); try { const keep = new Set((await (await fetch('files.json', { cache: 'no-store' })).json()).map(u => new URL(u, registration.scope).href)), c = await caches.open(BOX); for (const q of await c.keys()) if (q.url.includes('/data/') && !keep.has(q.url)) await c.delete(q); } catch {} })()));

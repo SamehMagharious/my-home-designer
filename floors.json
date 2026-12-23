@@ -2,7 +2,7 @@
  {
   "id": "roof",
   "title": "Roof",
-  "version": "da4187aa",
+  "version": "727d49e6",
   "ready": true,
   "canUndo": false,
   "first": [
@@ -75,7 +75,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "7170264f",
+  "version": "352cefce",
   "ready": true,
   "canUndo": false,
   "first": [
@@ -180,7 +180,7 @@
  {
   "id": "second",
   "title": "Second floor",
-  "version": "32dfbe34",
+  "version": "6ca2201c",
   "ready": true,
   "canUndo": false,
   "first": [
