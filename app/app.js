@@ -130,7 +130,7 @@ function drawRefs() { $('#refs').replaceChildren(...chosen().map(r => { const e 
 $('#select').onclick = () => select(!picking);
 const pics = []; const chatting = () => !$('#chat').hidden;
 function openChat(o) { $('#chat').hidden = !o; document.body.classList.toggle('chatting', o); $('#openChat').setAttribute('aria-expanded', o); keep('chat', o); if (!o) select(false); pickers.get(cur)?.show(o); place2(); if (o) { $('#dot').hidden = true; drawChat(); $('#log').scrollTop = 1e9; $('#text').focus(); } else cur?.contentWindow.focus(); }
-$('#openChat').onclick = $('#progress').onclick = () => openChat(true); $('#closeChat').onclick = () => openChat(false);
+$('#openChat').onclick = () => openChat(!chatting()); $('#progress').onclick = () => openChat(true); $('#closeChat').onclick = () => openChat(false);
 const about = () => { const f = S?.floors.find(x => x.id === floor); $('#about').textContent = f ? `About: ${f.title}${area ? ', ' + area.title.toLowerCase() : ''}` : ''; $('#text').placeholder = floor && refs[floor]?.length ? `What would you like to change about ${refs[floor].map(r => r.n).join(', ').replace(/, (\d+)$/, ' and $1')}?` : area ? `For example: add another colour in the ${area.title.toLowerCase()}` : 'What would you like to change?'; };
 const jobs = () => S.jobs || (S.job ? [{ ...S.job, message: S.chat.find(m => m.status === 'working')?.id }] : []); // S.job: the program from before requests ran side by side, until the app is opened again
 const dress2 = t => t.replace(/^\s*SHOW\s+\S.*$/m, '').trim();
