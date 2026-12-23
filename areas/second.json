@@ -29,6 +29,8 @@
    ],
    "options": [],
    "finishes": [
+    "doors",
+    "steps",
     "lwall",
     "lfloor"
    ]
@@ -41,6 +43,7 @@
    ],
    "options": [],
    "finishes": [
+    "mpanel",
     "head",
     "accent",
     "duvet",
@@ -48,7 +51,8 @@
     "mrug",
     "mmetal",
     "mwall",
-    "mfloor"
+    "mfloor",
+    "doors"
    ]
   },
   {
@@ -61,9 +65,9 @@
    "finishes": [
     "cabin",
     "dbench",
-    "accent",
     "mwall",
-    "mfloor"
+    "mfloor",
+    "doors"
    ]
   },
   {
@@ -77,7 +81,8 @@
     "bvan",
     "bwall",
     "bfloor",
-    "bmetal"
+    "bmetal",
+    "doors"
    ]
   },
   {
@@ -94,7 +99,8 @@
     "cstone",
     "cfloor",
     "ccab",
-    "cmetal"
+    "cmetal",
+    "doors"
    ]
   },
   {
@@ -111,7 +117,8 @@
     "grug",
     "gdesk",
     "gwall",
-    "gfloor"
+    "gfloor",
+    "doors"
    ]
   },
   {
@@ -129,7 +136,8 @@
     "krug",
     "kward",
     "kwall",
-    "kfloor"
+    "kfloor",
+    "doors"
    ]
   }
  ]
