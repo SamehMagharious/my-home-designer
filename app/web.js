@@ -16,3 +16,10 @@ export function events() {
   fetch('floors.json', { cache: 'no-cache' }).then(r => r.json()).then(floors => { tell('designs', read()); tell('state', { floors, chat: [], queue: [], claude: { ok: true }, job: null }); }).catch(() => e.onerror?.());
   addEventListener('storage', x => x.key === KEY && tell('designs', read())); return e;
 }
+
+/* what was loaded once stays on this device (sw.js); on a computer the other floors are fetched quietly once the first one is ready */
+navigator.serviceWorker?.register('sw.js').catch(() => {});
+export async function ahead(floors, now) {
+  const c = navigator.connection; if (!navigator.serviceWorker || matchMedia('(pointer:coarse)').matches || c?.saveData || (c?.effectiveType && c.effectiveType !== '4g')) return; await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) return;
+  for (const f of floors) if (f.id !== now) for (const u of f.first || []) { while (document.hidden) await new Promise(r => setTimeout(r, 2000)); await fetch(u, { priority: 'low' }).then(r => r.arrayBuffer()).catch(() => {}); }
+}

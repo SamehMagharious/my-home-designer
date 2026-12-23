@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My Home Designer</title><meta name="description" content="Walk through a home in 3D and try designs, finishes and colours on every floor, by day, dusk or night."><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="My Home Designer"><meta property="og:description" content="Walk through a home in 3D and try designs, finishes and colours on every floor, by day, dusk or night."><meta property="og:url" content="https://samehmagharious.github.io/my-home-designer/"><meta property="og:image" content="https://samehmagharious.github.io/my-home-designer/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b191b'/%3E%3Cpath d='M4 16L10 9l6 7 6-7 6 7M6 15v10h20V15M16 16v9' stroke='%23ffc27a' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app/app.css?v=60e88916"></head><body>
+<link rel="stylesheet" href="app/app.css?v=f9ce6b96"></head><body>
 <aside id="chat" aria-label="Ask for changes" hidden>
   <header><h2>Ask for changes</h2><button id="closeChat" class="icon" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div id="signin" hidden></div>
@@ -10,10 +10,19 @@
     <div class="line"><button type="button" id="attach" class="icon" aria-label="Attach a picture" title="Attach a picture"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></button><span id="about"></span><button id="sendBtn" class="main">Send</button></div><input id="pick" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></form>
 </aside>
 <main id="stage"><div id="frames"></div>
-  <nav id="top" aria-label="House"><div id="floors" class="tabs"></div><button id="saved" aria-expanded="false" aria-controls="designs">Saved designs</button></nav>
-  <section id="designs" aria-label="Saved designs" hidden><div id="list"></div><form id="saveForm"><input id="name" maxlength="60" autocomplete="off" aria-label="Name for this design"><button class="main">Save this design</button></form><p id="saveNote" role="status"></p></section>
-  <div id="side"><button hidden id="openChat" aria-label="Ask for changes" title="Ask for changes" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><i id="dot" hidden></i></button>
+  <div id="top"><div id="where"><button id="room" aria-expanded="false" aria-controls="rooms"><span id="roomName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></div>
+    <nav id="floors" class="tabs" aria-label="Floors"></nav>
+    <div id="tools" role="toolbar" aria-label="Show or hide controls">
+      <button id="tOptions" title="Design options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg><span>Options</span></button>
+      <button id="saved" title="Saved designs" aria-expanded="false" aria-controls="designs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span>Saved</span></button>
+      <button id="tMap" title="Floor plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg><span>Plan</span></button>
+      <button id="tPad" title="Arrow buttons for walking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9.500 5.500L12 3l2.500 2.500M9.500 18.500L12 21l2.500-2.500M5.500 9.500L3 12l2.500 2.500M18.500 9.500L21 12l-2.500 2.500"/></svg><span>Arrows</span></button>
+      <button hidden id="openChat" aria-label="Ask for changes" title="Ask for changes" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>Ask</span><i id="dot" hidden></i></button>
+      <button id="hideAll" title="Hide all controls (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M4 20L20 4"/></svg><span>Hide</span></button></div></div>
+  <div id="side"><div id="rooms" role="group" aria-label="Go to a room" hidden></div>
     <button id="progress" hidden aria-label="Progress of your request"><span id="pStep"></span><span id="pPct"></span><i><b id="pBar"></b></i></button></div>
+  <section id="designs" aria-label="Saved designs" hidden><div id="list"></div><form id="saveForm"><input id="name" maxlength="60" autocomplete="off" aria-label="Name for this design"><button class="main">Save this design</button></form><p id="saveNote" role="status"></p></section>
+  <button id="showAll" hidden aria-label="Show controls" title="Show controls (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></svg></button>
   <div id="toast" role="status"></div>
 </main>
-<script type="module" src="app/app.js?v=f1334103"></script></body></html>
+<script type="module" src="app/app.js?v=2214aaa3"></script></body></html>
