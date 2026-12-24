@@ -2,7 +2,7 @@
  {
   "id": "roof",
   "title": "Roof",
-  "version": "8871b21a",
+  "version": "b875685c",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -114,7 +114,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "c83afaa3",
+  "version": "cb2d1d25",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -314,7 +314,7 @@
  {
   "id": "second",
   "title": "Second floor",
-  "version": "015924d1",
+  "version": "c1c0a799",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -527,7 +527,7 @@
  {
   "id": "garden",
   "title": "Backyard",
-  "version": "67a7140b",
+  "version": "6bf3b0dd",
   "ready": true,
   "canUndo": false,
   "has": {
