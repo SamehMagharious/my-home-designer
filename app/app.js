@@ -2,9 +2,9 @@
 import { colours, readPalette , areaOf } from './colour.js?v=a72e886e';
 const makeSelect = null, canSelect = () => false, pictures = () => [];
 import { makeProbe } from './probe.js?v=893a4d48';
-import { makeSizes } from './sizes.js?v=e55ccfa9';
+import { makeSizes } from './sizes.js?v=c8d39039';
 const $ = s => document.querySelector(s), node = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-import { post, events, ahead } from './web.js?v=0f387f79';
+import { post, events, ahead } from './web.js?v=164fdf2b';
 const PID = /^\/p\/([a-z0-9-]+)\//.exec(location.pathname)?.[1] || '', BOX = 'home-designer.'; // every project keeps its own choices
 try { if (PID && !localStorage.getItem('twin.moved')) { for (const k of Object.keys(localStorage)) if (/^twin\.\w+$/.test(k)) localStorage.setItem(BOX + k.slice(5), localStorage.getItem(k)); localStorage.setItem('twin.moved', '1'); } } catch {} // from before there were projects
 const keep = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(BOX + k)); localStorage.setItem(BOX + k, JSON.stringify(v)); } catch { return null; } };
@@ -195,12 +195,13 @@ function choicesOf(n, mat) { // the option groups and colours that change this e
 }
 const ground = h => h.up > .9 && !/rug|carpet/.test(h.n) && h.point.y - api(cur).floorY(h.point.x, h.point.z) < .12; // where you can walk
 const hitAt = (x, y) => { const h = probe().at(x, y, phone ? 11 : 7); if (!h || ground(h) || /^ceiling/.test(h.n)) return null; const c = choicesOf(h.n, h.mat); return c.groups.length || c.fin.length ? h : null; };
+const sizeAt = (x, y) => { const h = probe().at(x, y, phone ? 11 : 7); return h && !ground(h) ? h : null; };
 function watch(f) { // listens beside the page: a tap that hits something with choices opens its card instead of walking there
   namesOf(f.dataset.id); const w = f.contentWindow, d = f.contentDocument, cv = d.querySelector('#view'); let down = null, rest = 0; const busy = () => picking || loading || cur !== f || api(f).state.mode !== 'walk', tip = d.createElement('div'); tip.className = 'th-name'; tip.hidden = true; const st = d.createElement('style'); st.textContent = '.th-name{position:fixed;left:0;top:0;z-index:1;padding:4px 10px;border-radius:6px;background:#f6efe4;color:#1b191b;font:600 13px/1.4 var(--sans);white-space:nowrap;pointer-events:none}.th-name[hidden]{display:none}body.th-hot #view{cursor:pointer}'; d.head.append(st); cv.after(tip);
   const cold = () => { clearTimeout(rest); tip.hidden = true; d.body.classList.remove('th-hot'); };
   w.addEventListener('pointerdown', e => { cold(); down = e.target === cv && e.isPrimary && !e.button && !e.ctrlKey ? { x: e.clientX, y: e.clientY } : null; }, true);
-  w.addEventListener('pointerup', e => { const p = down; down = null; if (!p || busy() || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 5) return; const h = hitAt(e.clientX, e.clientY); if (!h) return closeItem(); halt(api(f)); openItem(h, e.clientX, e.clientY); });
-  if (matchMedia('(pointer:fine)').matches) { cv.addEventListener('pointermove', e => { cold(); if (e.buttons || busy()) return; rest = setTimeout(() => { if (busy()) return; const h = hitAt(e.clientX, e.clientY); if (!h) return; d.body.classList.add('th-hot'); if (sizing) return; tip.textContent = called(f.dataset.id, h.n); tip.hidden = false; const W = tip.offsetWidth; tip.style.transform = `translate(${Math.min(w.innerWidth - W - 8, e.clientX + 16)}px,${e.clientY > w.innerHeight - 60 ? e.clientY - 38 : e.clientY + 18}px)`; }, 140); }); d.documentElement.addEventListener('pointerleave', cold); w.addEventListener('keydown', cold, true); }
+  w.addEventListener('pointerup', e => { const p = down; down = null; if (!p || busy() || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 5) return; if (sizing) { const h = sizeAt(e.clientX, e.clientY); if (!h) return; halt(api(f)); if (sizers.get(f).tap(h) === 'none') toast('This has no single size. Try another part, or a wall for the room'); return; } const h = hitAt(e.clientX, e.clientY); if (!h) return closeItem(); halt(api(f)); openItem(h, e.clientX, e.clientY); });
+  if (matchMedia('(pointer:fine)').matches) { cv.addEventListener('pointermove', e => { cold(); if (e.buttons || busy()) return; rest = setTimeout(() => { if (busy()) return; const h = (sizing ? sizeAt : hitAt)(e.clientX, e.clientY); if (!h) return; d.body.classList.add('th-hot'); if (sizing) return; tip.textContent = called(f.dataset.id, h.n); tip.hidden = false; const W = tip.offsetWidth; tip.style.transform = `translate(${Math.min(w.innerWidth - W - 8, e.clientX + 16)}px,${e.clientY > w.innerHeight - 60 ? e.clientY - 38 : e.clientY + 18}px)`; }, 140); }); d.documentElement.addEventListener('pointerleave', cold); w.addEventListener('keydown', cold, true); }
 }
 function halt(a) { if (a.halt) return a.halt(); const w = a.renderer.domElement.ownerDocument.defaultView; for (const t of ['keydown', 'keyup']) w.dispatchEvent(new w.KeyboardEvent(t, { code: 'KeyE' })); } // the roof page has no halt(): a key press ends the walk it had begun
 addEventListener('resize', () => { if (item) { item.placed = false; drawItem(true); } });
@@ -219,9 +220,9 @@ function drawItem(fresh) {
 }
 function goNear(a, p) { const c = a.renderer.domElement, v = new (probe().V3)(p.x, p.y, p.z).project(a.camera), w = c.ownerDocument.defaultView, x = (v.x + 1) / 2 * w.innerWidth, y = (1 - v.y) / 2 * w.innerHeight, o = { clientX: x, clientY: y, pointerId: 1, isPrimary: true, bubbles: false, button: 0 }; const cap = c.setPointerCapture; c.setPointerCapture = () => {}; try { c.dispatchEvent(new w.PointerEvent('pointerdown', o)); c.dispatchEvent(new w.PointerEvent('pointerup', o)); } finally { c.setPointerCapture = cap; } } // the page's own click: walks to the nearest free spot
 
-/* ---------- sizes: drawn while the button is on ---------- */
-let sizing = false; const sizers = new WeakMap(); function sizesOn(v) { sizing = v; $('#tSizes').setAttribute('aria-pressed', v); const f = cur; if (!f) return; let z = sizers.get(f); if (!z) sizers.set(f, z = makeSizes({ frame: f, api: api(f), probe: probe(f) })); z.show(v); }
-$('#tSizes').setAttribute('aria-pressed', false); $('#tSizes').onclick = () => { sizesOn(!sizing); if (sizing && !keep('sizeTip')) { keep('sizeTip', 1); toast('Length × depth × height, from the 3D model'); } cur?.contentWindow.focus(); };
+/* ---------- sizes: while the button is on, a tap shows or hides the size of what was tapped ---------- */
+let sizing = false; const sizers = new WeakMap(); function sizesOn(v) { sizing = v; if (v) closeItem(); $('#tSizes').setAttribute('aria-pressed', v); const f = cur; if (!f) return; let z = sizers.get(f); if (!z) sizers.set(f, z = makeSizes({ frame: f, api: api(f), probe: probe(f) })); z.show(v); }
+$('#tSizes').setAttribute('aria-pressed', false); $('#tSizes').onclick = () => { sizesOn(!sizing); if (sizing) toast(`${phone ? 'Tap' : 'Click'} an object to see its size, and again to hide it. A wall shows the room`); cur?.contentWindow.focus(); };
 
 /* ---------- share: a link that opens this design on the website, or a picture of the view ---------- */
 const site = () => S.project ? S.project.website : S.site || null, r2 = v => +v.toFixed(2);

@@ -508,7 +508,7 @@
  {
   "id": "garden",
   "title": "Backyard",
-  "version": "b4e270c5",
+  "version": "acdfe303",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -545,7 +545,7 @@
    "floors/garden/data/t_vanilla.webp?v=de434659",
    "floors/garden/data/t_vanilla_n.webp?v=1452609f",
    "floors/garden/data/g_terrace_garden.bin.gz?v=c3b5f274",
-   "floors/garden/data/g_pebbles.bin.gz?v=cab4616c",
+   "floors/garden/data/g_pebbles.bin.gz?v=f2155d4d",
    "floors/garden/data/g_garden_walls.bin.gz?v=6bb2b7c2",
    "floors/garden/data/t_plaster.webp?v=90cdb73f",
    "floors/garden/data/t_plaster_n.webp?v=ca8af55c",
@@ -563,24 +563,24 @@
    "floors/garden/data/g_border_back.bin.gz?v=2c0fb4c2",
    "floors/garden/data/g_border_east.bin.gz?v=77fb95d8",
    "floors/garden/data/g_flowers.bin.gz?v=09eb5373",
-   "floors/garden/data/g_palms.bin.gz?v=36b6dcce",
+   "floors/garden/data/g_palms.bin.gz?v=d6270df0",
    "floors/garden/data/t_trunk.webp?v=de657951",
    "floors/garden/data/t_trunk_n.webp?v=3c658c3b",
-   "floors/garden/data/g_cycads.bin.gz?v=a77a02ae",
+   "floors/garden/data/g_cycads.bin.gz?v=5c24a347",
    "floors/garden/data/g_cypresses.bin.gz?v=b6bbddf1",
    "floors/garden/data/g_strelitzias.bin.gz?v=5cfd9ab3",
    "floors/garden/data/t_leaf_long.webp?v=e0ffa911",
    "floors/garden/data/t_leaf_long_n.webp?v=9fccbd03",
    "floors/garden/data/g_tufts.bin.gz?v=69c0cb18",
-   "floors/garden/data/g_dining_four.bin.gz?v=b7301807",
+   "floors/garden/data/g_dining_four.bin.gz?v=4db99730",
    "floors/garden/data/t_linen.webp?v=cfe738e1",
    "floors/garden/data/t_linen_n.webp?v=87a62d8d",
    "floors/garden/data/t_white.webp?v=78470243",
    "floors/garden/data/t_white_n.webp?v=0c657c77",
    "floors/garden/data/t_oakwood.webp?v=0979c8cc",
    "floors/garden/data/t_oakwood_n.webp?v=0ffa6ff2",
-   "floors/garden/data/g_hanging_chair.bin.gz?v=2ac401a9",
-   "floors/garden/data/light__base__day.pack?v=4752521a"
+   "floors/garden/data/g_hanging_chair.bin.gz?v=3aec06ca",
+   "floors/garden/data/light__base__day.pack?v=7ad84af1"
   ]
  }
 ]
