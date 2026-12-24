@@ -6,7 +6,11 @@
    "zones": [
     "Garden"
    ],
-   "options": [],
+   "options": [
+    "dining",
+    "hanging",
+    "extra"
+   ],
    "finishes": []
   },
   {
@@ -15,7 +19,11 @@
    "zones": [
     "Terrace"
    ],
-   "options": [],
+   "options": [
+    "dining",
+    "hanging",
+    "extra"
+   ],
    "finishes": [
     "marble"
    ]

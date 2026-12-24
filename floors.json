@@ -364,7 +364,7 @@
  {
   "id": "garden",
   "title": "Backyard",
-  "version": "8dac2a40",
+  "version": "b4e270c5",
   "ready": true,
   "canUndo": false,
   "first": [
@@ -406,7 +406,15 @@
    "floors/garden/data/t_leaf_long.webp?v=e0ffa911",
    "floors/garden/data/t_leaf_long_n.webp?v=9fccbd03",
    "floors/garden/data/g_tufts.bin.gz?v=69c0cb18",
-   "floors/garden/data/light__base__day.pack?v=af289341"
+   "floors/garden/data/g_dining_four.bin.gz?v=b7301807",
+   "floors/garden/data/t_linen.webp?v=cfe738e1",
+   "floors/garden/data/t_linen_n.webp?v=87a62d8d",
+   "floors/garden/data/t_white.webp?v=78470243",
+   "floors/garden/data/t_white_n.webp?v=0c657c77",
+   "floors/garden/data/t_oakwood.webp?v=0979c8cc",
+   "floors/garden/data/t_oakwood_n.webp?v=0ffa6ff2",
+   "floors/garden/data/g_hanging_chair.bin.gz?v=2ac401a9",
+   "floors/garden/data/light__base__day.pack?v=4752521a"
   ]
  }
 ]
