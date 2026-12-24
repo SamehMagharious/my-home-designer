@@ -2,8 +2,8 @@
 const KEY = 'home-designer.designs', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }, heard = {};
 const tell = (type, v) => heard[type]?.forEach(f => f({ data: JSON.stringify(v) }));
 const write = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { throw new Error('This browser has no room left for saved designs. Delete one first.'); } tell('designs', v); };
-/* options deleted or put back here stay on this device, on top of what the published design leaves out: { floor: { list: { option: true (deleted) | false (put back) } } } */
-const LISTS = 'home-designer.lists', own = () => { try { return JSON.parse(localStorage.getItem(LISTS)) || {}; } catch { return {}; } }; let floors = [];
+/* categories removed or put back here stay on this device, on top of what the published design leaves out: { floor: { area: { category: true (removed) | false (put back) } } } */
+const LISTS = 'home-designer.categories', own = () => { try { return JSON.parse(localStorage.getItem(LISTS)) || {}; } catch { return {}; } }; let floors = []; try { localStorage.removeItem('home-designer.lists'); } catch {} /* for one evening single choices could be deleted here */
 const merged = () => { const o = own(); return floors.map(f => { const L = structuredClone(f.lists || {}); for (const k in o[f.id] || {}) { const off = new Set(L[k]?.off || []); for (const i in o[f.id][k]) o[f.id][k][i] ? off.add(i) : off.delete(i); L[k] = { ...L[k], off: [...off] }; } return { ...f, lists: L }; }); };
 const tellState = () => tell('state', { floors: merged(), site: new URL('.', location.href).href, /* the first page passes a shared design on to design.html */ chat: [], queue: [], claude: { ok: true }, jobs: [] });
 const api = {
