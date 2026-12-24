@@ -5,6 +5,38 @@
   "version": "5d45a40e",
   "ready": true,
   "canUndo": false,
+  "has": {
+   "options": {
+    "lounge": [
+     "classic",
+     "garden",
+     "facing"
+    ],
+    "terrace": [
+     "green",
+     "corner",
+     "water",
+     "dining"
+    ],
+    "tv": [
+     "98",
+     "85"
+    ]
+   },
+   "finishes": {
+    "wall": 7,
+    "floor": 8,
+    "deck": 5,
+    "pergola": 5,
+    "cabinets": 6,
+    "worktop": 4,
+    "seats": 5,
+    "accent": 6,
+    "pots": 4,
+    "planters": 4,
+    "stone": 3
+   }
+  },
   "first": [
    "floors/roof/data/pano__dusk.webp?v=9e3daa07",
    "floors/roof/data/g_shell_kitchen.bin.gz?v=6df18347",
@@ -78,6 +110,58 @@
   "version": "c83afaa3",
   "ready": true,
   "canUndo": false,
+  "has": {
+   "options": {
+    "seats": [
+     "classic",
+     "curved",
+     "love"
+    ],
+    "living": [
+     "pictures",
+     "plan"
+    ],
+    "tvwall": [
+     "oak",
+     "marble"
+    ],
+    "chandelier": [
+     "petals",
+     "crystal"
+    ],
+    "sconces": [
+     "tubes",
+     "leaves"
+    ],
+    "dining": [
+     "oval",
+     "round"
+    ],
+    "stairs": [
+     "piano",
+     "garden"
+    ]
+   },
+   "finishes": {
+    "floor": 5,
+    "wall": 6,
+    "accent": 7,
+    "sofa": 6,
+    "chairs": 5,
+    "drapes": 6,
+    "rug": 5,
+    "mural": 3,
+    "wood": 5,
+    "metal": 5,
+    "stone": 5,
+    "steps": 4,
+    "kitchen": 5,
+    "doors": 4,
+    "cabs": 6,
+    "brick": 4,
+    "worktop": 6
+   }
+  },
   "first": [
    "floors/first/data/pano__day.webp?v=865d2755",
    "floors/first/data/g_floor_living.bin.gz?v=304595f0",
@@ -215,6 +299,66 @@
   "version": "015924d1",
   "ready": true,
   "canUndo": false,
+  "has": {
+   "options": {
+    "chandelier": [
+     "rods",
+     "hoops"
+    ],
+    "mainbath": [
+     "tub",
+     "shower"
+    ]
+   },
+   "finishes": {
+    "lfloor": 5,
+    "lwall": 7,
+    "doors": 3,
+    "steps": 2,
+    "sofa": 6,
+    "cushion": 5,
+    "slats": 5,
+    "ldrapes": 7,
+    "lrug": 5,
+    "bar": 4,
+    "table": 4,
+    "mfloor": 5,
+    "mwall": 7,
+    "mpanel": 5,
+    "head": 6,
+    "accent": 6,
+    "duvet": 4,
+    "mdrapes": 7,
+    "mrug": 5,
+    "mmetal": 5,
+    "cabin": 5,
+    "dbench": 4,
+    "bvan": 6,
+    "bwall": 4,
+    "bfloor": 4,
+    "bmetal": 5,
+    "cwall": 4,
+    "cstone": 4,
+    "cfloor": 4,
+    "ccab": 5,
+    "cmetal": 5,
+    "gfloor": 5,
+    "gwall": 7,
+    "ghead": 6,
+    "gaccent": 6,
+    "gdrapes": 7,
+    "grug": 5,
+    "gdesk": 5,
+    "kfloor": 5,
+    "kwall": 7,
+    "kpaint": 6,
+    "kbed": 6,
+    "kthrow": 5,
+    "kdrapes": 7,
+    "krug": 5,
+    "kward": 4
+   }
+  },
   "first": [
    "floors/second/data/pano__day.webp?v=5b942496",
    "floors/second/data/g_floor_master.bin.gz?v=d34eb55e",
@@ -367,6 +511,28 @@
   "version": "b4e270c5",
   "ready": true,
   "canUndo": false,
+  "has": {
+   "options": {
+    "dining": [
+     "four",
+     "two",
+     "none"
+    ],
+    "hanging": [
+     "chair",
+     "bench",
+     "none"
+    ],
+    "extra": [
+     "none",
+     "lights",
+     "fire"
+    ]
+   },
+   "finishes": {
+    "marble": 1
+   }
+  },
   "first": [
    "floors/garden/data/pano__day.webp?v=5b0b0345",
    "floors/garden/data/g_lawn.bin.gz?v=1c359dc1",

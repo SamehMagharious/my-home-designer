@@ -33,6 +33,7 @@ export async function readPalette(f) {
 
 /* ---------- putting colours on a floor ---------- */
 const ZONES = { bath: ['bath', 'lobby'] }; // areas made of more than one part of the house
+export const areaOf = zone => Object.keys(ZONES).find(k => ZONES[k].includes(zone)) || zone;
 export function colours(a) {
   const W = a.world, I = W.info, parts = []; // every material of the floor with the object and room it belongs to
   const scan = () => { parts.length = 0; for (const n in W.els) (W.els[n].traverse ? W.els[n] : W.els[n].g || W.els[n].group)?.traverse(q => { for (const o of [q.material].flat()) if (o?.isMeshStandardMaterial && o.userData.own) parts.push([n, String(o.userData.own.m).split('#')[0], I.elements[n]?.zone, o]); }); };
