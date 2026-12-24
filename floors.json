@@ -102,7 +102,8 @@
    "floors/roof/data/g_string_lights.bin.gz?v=a5e87f12",
    "floors/roof/data/g_neighbours.bin.gz?v=3d1b3ebd",
    "floors/roof/data/light__base__dusk.pack?v=7bf41c6a"
-  ]
+  ],
+  "lists": {}
  },
  {
   "id": "first",
@@ -291,7 +292,8 @@
    "floors/first/data/g_street_door.bin.gz?v=15c12e07",
    "floors/first/data/g_laundry.bin.gz?v=43eb6e4a",
    "floors/first/data/light__base__day.pack?v=afa92d42"
-  ]
+  ],
+  "lists": {}
  },
  {
   "id": "second",
@@ -503,7 +505,8 @@
    "floors/second/data/g_s_lamp.bin.gz?v=c0579893",
    "floors/second/data/g_s_drapes.bin.gz?v=927ab8c6",
    "floors/second/data/light__base__day.pack?v=d70e1701"
-  ]
+  ],
+  "lists": {}
  },
  {
   "id": "garden",
@@ -581,6 +584,7 @@
    "floors/garden/data/t_oakwood_n.webp?v=0ffa6ff2",
    "floors/garden/data/g_hanging_chair.bin.gz?v=3aec06ca",
    "floors/garden/data/light__base__day.pack?v=7ad84af1"
-  ]
+  ],
+  "lists": {}
  }
 ]

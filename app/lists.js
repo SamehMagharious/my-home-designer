@@ -1,0 +1,24 @@
+// The lists of options of a floor. Nothing about them is fixed in the app: what a list can offer comes from the floor's own design (its model),
+// where it is shown from areas/<floor>.json, and what the owner deleted from lists/<floor>.json. Everything that shows or compares options asks here.
+//   lists/<floor>.json   { "dining": { "off": ["two"] } }     options by their key, colours and materials by their name
+const ids = L => { const n = {}; return L.map(c => (n[c.name] = (n[c.name] || 0) + 1) > 1 ? `${c.name} #${n[c.name]}` : c.name); }; // two colours of one name stay apart
+export function listsOf(I, set = {}) {
+  const R = {}, add = (key, kind, title, choices) => { const off = new Set(set?.[key]?.off || []); for (const c of choices) c.off = off.has(c.id); if (choices.length && choices.every(c => c.off)) choices[0].off = false; /* never an empty list */ const open = choices.filter(c => !c.off); R[key] = { key, kind, title, choices, open, first: open[0] }; };
+  for (const g in I.options) add(g, 'option', I.names[g].title, I.options[g].map(v => ({ id: v, value: v, name: I.names[g][v] })));
+  for (const f of I.finishes) { const n = ids(f.choices); add(f.key, 'finish', f.title, f.choices.map((c, i) => ({ id: n[i], value: i, name: c.name, swatch: c.swatch || c.color }))); } return R;
+}
+/* what a floor starts with: the first option left in every list */
+export const startOf = L => { const o = { options: {}, finishes: {} }; for (const l of Object.values(L)) if (l.first) l.kind === 'option' ? o.options[l.key] = l.first.value : o.finishes[l.key] = l.first.name; return o; };
+export const nowIn = (l, a) => l.kind === 'option' ? a.world.choice[l.key] : a.world.finish[l.key] || 0;
+/* a deleted option that is still chosen, for example by a saved design, stays visible until another one is chosen */
+export const shownIn = (l, a) => l.choices.filter(c => !c.off || c.value === nowIn(l, a));
+
+/* a list while it is being edited, the same in the panel and on an item's card */
+export const EDIT_CSS = `.th-edit{display:flex;flex-wrap:wrap;gap:6px}.th-chip{display:flex;align-items:stretch;max-width:100%;border:1px solid var(--line);border-radius:7px;overflow:hidden}.th-chip.on{border-color:var(--amber)}.th-chip button{min-height:34px;color:var(--ink);font:500 13px/1.3 var(--sans,inherit);display:flex;align-items:center;gap:7px;text-align:left}.th-chip .name{padding:4px 4px 4px 10px;min-width:0}.th-chip .name i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgba(246,239,228,.35)}.th-chip .del{flex:none;width:30px;justify-content:center;color:var(--dim)}.th-chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.th-chip button:hover:not(:disabled){background:rgba(255,255,255,.08)}.th-chip .del:hover:not(:disabled){color:#ff9d85}.th-chip .del:disabled{opacity:.3;cursor:default}.th-chip.add{border-style:dashed}.th-chip.add button{padding:4px 11px 4px 9px;color:var(--amber)}.th-chip.gone{opacity:.75;border-style:dotted}.th-chip.gone button{padding:4px 10px 4px 8px;color:var(--dim)}.th-chip em{font-style:normal;min-width:0}.th-chip.gone em{text-decoration:line-through}.th-chip button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}.th-making{color:var(--amber);font-size:12.5px;line-height:1.4;margin-top:7px}`;
+const PATH = { del: 'M6 6l12 12M18 6L6 18', add: 'M12 5v14M5 12h14', back: 'M4 9h10a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4' };
+export function editor(d, l, a, { choose, remove, restore, add }) {
+  const el = (t, c, x) => { const e = d.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }, btn = (c, label, path, text, f) => { const b = el('button', c); b.type = 'button'; if (label) { b.title = label; b.setAttribute('aria-label', label); } if (path) b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATH[path]}"/></svg>`; if (text) b.append(el('em', '', text)); b.onclick = f; return b; };
+  const box = el('div', 'th-edit'), now = nowIn(l, a), chip = (c, ...k) => { const e = el('div', 'th-chip ' + c); e.append(...k); box.append(e); return e; };
+  for (const c of l.open) { const n = btn('name', '', null, c.name, () => choose(l, c)), x = btn('del', `Delete ${c.name}`, 'del', '', () => remove(l, c)); if (c.swatch) { const i = el('i'); i.style.setProperty('--c', c.swatch); n.prepend(i); } n.setAttribute('aria-pressed', c.value === now); if (l.open.length < 2) { x.disabled = true; x.title = 'The last one in a list stays'; } chip(c.value === now ? 'on' : '', n, x).dataset.id = c.id; }
+  chip('add', btn('', `New option for ${l.title}`, 'add', 'New option', () => add(l))); for (const c of l.choices) if (c.off) chip('gone', btn('', `Put ${c.name} back`, 'back', c.name, () => restore(l, c))).dataset.id = c.id; return box;
+}
