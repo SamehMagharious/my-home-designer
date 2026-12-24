@@ -293,7 +293,17 @@
    "floors/first/data/g_laundry.bin.gz?v=43eb6e4a",
    "floors/first/data/light__base__day.pack?v=afa92d42"
   ],
-  "lists": {}
+  "lists": {},
+  "rooms": [
+   "Living",
+   "Dining",
+   "Stairs",
+   "Coffee",
+   "Hall",
+   "Kitchen",
+   "Bath",
+   "Laundry"
+  ]
  },
  {
   "id": "second",
@@ -511,7 +521,7 @@
  {
   "id": "garden",
   "title": "Backyard",
-  "version": "acdfe303",
+  "version": "b98a3447",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -585,6 +595,52 @@
    "floors/garden/data/g_hanging_chair.bin.gz?v=3aec06ca",
    "floors/garden/data/light__base__day.pack?v=7ad84af1"
   ],
-  "lists": {}
+  "lists": {},
+  "partOf": "first",
+  "door": {
+   "at": [
+    1.36,
+    2.4
+   ],
+   "out": "Go out to the terrace",
+   "in": "Go in to the dining room",
+   "outside": {
+    "x": 1.4,
+    "z": 1.3,
+    "look": [
+     3.2,
+     0.5,
+     -5
+    ]
+   },
+   "inside": {
+    "x": 2.85,
+    "z": 2.9,
+    "look": [
+     2.2,
+     1.3,
+     7
+    ]
+   }
+  },
+  "plan": [
+   [
+    -0.7,
+    -8.75,
+    9,
+    8.6
+   ],
+   [
+    -0.7,
+    -0.2,
+    3.82,
+    2.45
+   ]
+  ],
+  "rooms": [
+   "Terrace",
+   "Lawn",
+   "House view"
+  ]
  }
 ]
