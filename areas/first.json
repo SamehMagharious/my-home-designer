@@ -98,7 +98,8 @@
     "kitchen",
     "doors",
     "wall",
-    "floor"
+    "floor",
+    "worktop"
    ]
   },
   {

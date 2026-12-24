@@ -1,0 +1,24 @@
+{
+ "areas": [
+  {
+   "id": "garden",
+   "title": "Garden",
+   "zones": [
+    "Garden"
+   ],
+   "options": [],
+   "finishes": []
+  },
+  {
+   "id": "terrace",
+   "title": "Terrace",
+   "zones": [
+    "Terrace"
+   ],
+   "options": [],
+   "finishes": [
+    "marble"
+   ]
+  }
+ ]
+}
