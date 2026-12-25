@@ -23,7 +23,39 @@
     "metal",
     "wall",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Seating": {
+     "seats": "Sofa style",
+     "living": "Layout",
+     "sofa": "Sofa colour",
+     "accent": "Armchair and cushion colour"
+    },
+    "TV wall": {
+     "tvwall": "Layout",
+     "wood": "Wood colour"
+    },
+    "Lamps": {
+     "chandelier": "Chandelier",
+     "sconces": "Wall lamps",
+     "metal": "Metal colour"
+    },
+    "Curtains": {
+     "drapes": "Colour"
+    },
+    "Rug": {
+     "rug": "Colour"
+    },
+    "Mural": {
+     "mural": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "dining",
@@ -45,7 +77,34 @@
     "stone",
     "wall",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Dining table": {
+     "dining": "Shape",
+     "stone": "Marble colour"
+    },
+    "Dining chairs": {
+     "chairs": "Colour",
+     "accent": "Accent chair colour"
+    },
+    "Lamps": {
+     "chandelier": "Chandelier",
+     "sconces": "Wall lamps",
+     "metal": "Metal colour"
+    },
+    "Curtains": {
+     "drapes": "Colour"
+    },
+    "Rug": {
+     "rug": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "stairs",
@@ -65,7 +124,34 @@
     "accent",
     "wall",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Under the stairs": {
+     "stairs": "Layout"
+    },
+    "Stairs and platform": {
+     "steps": "Stone colour"
+    },
+    "TV wall": {
+     "tvwall": "Layout",
+     "wood": "Wood colour"
+    },
+    "Island and tables": {
+     "stone": "Marble colour"
+    },
+    "Metal details": {
+     "metal": "Colour"
+    },
+    "Velvet seats": {
+     "accent": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "coffee",
@@ -85,7 +171,32 @@
     "accent",
     "wall",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Coffee corner": {
+     "brick": "Wall colour",
+     "cabs": "Cupboard colour"
+    },
+    "TV wall": {
+     "tvwall": "Layout",
+     "wood": "Wood colour"
+    },
+    "Island and tables": {
+     "stone": "Marble colour"
+    },
+    "Velvet seats": {
+     "accent": "Colour"
+    },
+    "Metal details": {
+     "metal": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "kitchen",
@@ -100,7 +211,24 @@
     "wall",
     "floor",
     "worktop"
-   ]
+   ],
+   "objects": {
+    "Countertop": {
+     "worktop": "Colour"
+    },
+    "Cupboards": {
+     "kitchen": "Colour"
+    },
+    "Doors and kitchen wood": {
+     "doors": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "hall",
@@ -116,7 +244,27 @@
     "stone",
     "doors",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Wood panels": {
+     "wood": "Colour"
+    },
+    "Console": {
+     "stone": "Marble colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    },
+    "Metal details": {
+     "metal": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "bath",
@@ -130,7 +278,18 @@
     "doors",
     "metal",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Doors and washstand": {
+     "doors": "Colour"
+    },
+    "Metal details": {
+     "metal": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   },
   {
    "id": "laundry",
@@ -145,7 +304,24 @@
     "metal",
     "wall",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Cupboards": {
+     "kitchen": "Colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    },
+    "Metal details": {
+     "metal": "Colour"
+    },
+    "Walls": {
+     "wall": "Colour"
+    },
+    "Floor": {
+     "floor": "Colour"
+    }
+   }
   }
  ]
 }

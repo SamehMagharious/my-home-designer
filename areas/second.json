@@ -19,7 +19,35 @@
     "table",
     "lwall",
     "lfloor"
-   ]
+   ],
+   "objects": {
+    "Sofa": {
+     "sofa": "Colour",
+     "cushion": "Cushion colour"
+    },
+    "Chandelier": {
+     "chandelier": "Style"
+    },
+    "Coffee bar": {
+     "bar": "Stone colour"
+    },
+    "Round table and shelf": {
+     "table": "Colour"
+    },
+    "Curtains": {
+     "ldrapes": "Colour"
+    },
+    "Rug": {
+     "lrug": "Colour"
+    },
+    "Walls": {
+     "lwall": "Colour",
+     "slats": "Slats beside the window"
+    },
+    "Floor": {
+     "lfloor": "Colour"
+    }
+   }
   },
   {
    "id": "corridor",
@@ -33,7 +61,21 @@
     "steps",
     "lwall",
     "lfloor"
-   ]
+   ],
+   "objects": {
+    "Doors": {
+     "doors": "Colour"
+    },
+    "Stairs": {
+     "steps": "Stone colour"
+    },
+    "Walls": {
+     "lwall": "Colour"
+    },
+    "Floor": {
+     "lfloor": "Colour"
+    }
+   }
   },
   {
    "id": "master",
@@ -53,7 +95,35 @@
     "mwall",
     "mfloor",
     "doors"
-   ]
+   ],
+   "objects": {
+    "Bed": {
+     "head": "Headboard and bench colour",
+     "duvet": "Cover colour",
+     "accent": "Throw and pillow colour"
+    },
+    "Wall behind the bed": {
+     "mpanel": "Colour"
+    },
+    "Curtains": {
+     "mdrapes": "Colour"
+    },
+    "Rug": {
+     "mrug": "Colour"
+    },
+    "Lamps": {
+     "mmetal": "Metal colour"
+    },
+    "Walls": {
+     "mwall": "Colour"
+    },
+    "Floor": {
+     "mfloor": "Colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    }
+   }
   },
   {
    "id": "dressing",
@@ -68,7 +138,24 @@
     "mwall",
     "mfloor",
     "doors"
-   ]
+   ],
+   "objects": {
+    "Wardrobe": {
+     "cabin": "Drawer colour"
+    },
+    "Bench": {
+     "dbench": "Colour"
+    },
+    "Walls": {
+     "mwall": "Colour"
+    },
+    "Floor": {
+     "mfloor": "Colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    }
+   }
   },
   {
    "id": "bath",
@@ -83,7 +170,24 @@
     "bfloor",
     "bmetal",
     "doors"
-   ]
+   ],
+   "objects": {
+    "Basin cabinet and shelves": {
+     "bvan": "Colour"
+    },
+    "Taps and frames": {
+     "bmetal": "Metal colour"
+    },
+    "Walls": {
+     "bwall": "Tile colour"
+    },
+    "Floor": {
+     "bfloor": "Tile colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    }
+   }
   },
   {
    "id": "mainbath",
@@ -101,7 +205,26 @@
     "ccab",
     "cmetal",
     "doors"
-   ]
+   ],
+   "objects": {
+    "Bath and shower": {
+     "mainbath": "Layout",
+     "cmetal": "Tap colour",
+     "cstone": "Wall behind the shower"
+    },
+    "Tall cupboard": {
+     "ccab": "Colour"
+    },
+    "Walls": {
+     "cwall": "Stone colour"
+    },
+    "Floor": {
+     "cfloor": "Tile colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    }
+   }
   },
   {
    "id": "larger",
@@ -119,7 +242,31 @@
     "gwall",
     "gfloor",
     "doors"
-   ]
+   ],
+   "objects": {
+    "Bed": {
+     "ghead": "Headboard and bed colour",
+     "gaccent": "Pillow and chair colour"
+    },
+    "Desk and wardrobe": {
+     "gdesk": "Colour"
+    },
+    "Curtains": {
+     "gdrapes": "Colour"
+    },
+    "Rug": {
+     "grug": "Colour"
+    },
+    "Walls": {
+     "gwall": "Colour"
+    },
+    "Floor": {
+     "gfloor": "Colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    }
+   }
   },
   {
    "id": "smaller",
@@ -138,7 +285,34 @@
     "kwall",
     "kfloor",
     "doors"
-   ]
+   ],
+   "objects": {
+    "Beds": {
+     "kbed": "Headboard and bed colour",
+     "kthrow": "Throw and chair colour"
+    },
+    "Painted wall, desk and shelves": {
+     "kpaint": "Colour"
+    },
+    "Wardrobe": {
+     "kward": "Colour"
+    },
+    "Curtains": {
+     "kdrapes": "Colour"
+    },
+    "Rug": {
+     "krug": "Colour"
+    },
+    "Walls": {
+     "kwall": "Colour"
+    },
+    "Floor": {
+     "kfloor": "Colour"
+    },
+    "Doors": {
+     "doors": "Colour"
+    }
+   }
   }
  ]
 }

@@ -11,7 +11,18 @@
     "hanging",
     "extra"
    ],
-   "finishes": []
+   "finishes": [],
+   "objects": {
+    "Dining": {
+     "dining": "Layout"
+    },
+    "Hanging seat": {
+     "hanging": "Type"
+    },
+    "Third element": {
+     "extra": "Type"
+    }
+   }
   },
   {
    "id": "terrace",
@@ -26,7 +37,21 @@
    ],
    "finishes": [
     "marble"
-   ]
+   ],
+   "objects": {
+    "Dining": {
+     "dining": "Layout"
+    },
+    "Hanging seat": {
+     "hanging": "Type"
+    },
+    "Third element": {
+     "extra": "Type"
+    },
+    "Terrace and tables": {
+     "marble": "Marble colour"
+    }
+   }
   }
  ]
 }

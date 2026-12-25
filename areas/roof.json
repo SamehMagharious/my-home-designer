@@ -15,7 +15,25 @@
     "worktop",
     "stools",
     "floor"
-   ]
+   ],
+   "objects": {
+    "TV wall and bar": {
+     "tv": "TV size",
+     "cabinets": "Panel colour"
+    },
+    "Cabinets": {
+     "fronts": "Door colour"
+    },
+    "Worktops": {
+     "worktop": "Colour"
+    },
+    "Bar stools": {
+     "stools": "Colour"
+    },
+    "Floor": {
+     "floor": "Tiles"
+    }
+   }
   },
   {
    "id": "passage",
@@ -27,7 +45,15 @@
    "finishes": [
     "floor",
     "planters"
-   ]
+   ],
+   "objects": {
+    "Planters": {
+     "planters": "Colour"
+    },
+    "Floor": {
+     "floor": "Tiles"
+    }
+   }
   },
   {
    "id": "lounge",
@@ -46,7 +72,26 @@
     "deck",
     "pergola",
     "pots"
-   ]
+   ],
+   "objects": {
+    "Seating": {
+     "lounge": "Layout",
+     "seats": "Fabric colour",
+     "accent": "Cushion colour"
+    },
+    "Wall": {
+     "wall": "Colour"
+    },
+    "Raised deck": {
+     "deck": "Colour"
+    },
+    "Pergola": {
+     "pergola": "Colour"
+    },
+    "Pots": {
+     "pots": "Colour"
+    }
+   }
   },
   {
    "id": "terrace",
@@ -65,7 +110,26 @@
     "planters",
     "pots",
     "floor"
-   ]
+   ],
+   "objects": {
+    "Seating": {
+     "terrace": "Layout",
+     "seats": "Fabric colour",
+     "accent": "Cushion colour"
+    },
+    "Water feature": {
+     "stone": "Stone colour"
+    },
+    "Planters": {
+     "planters": "Colour"
+    },
+    "Pots": {
+     "pots": "Colour"
+    },
+    "Floor": {
+     "floor": "Tiles"
+    }
+   }
   }
  ]
 }
