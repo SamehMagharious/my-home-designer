@@ -767,20 +767,197 @@ h2 {
   right: 12px;
   width: min(360px, calc(100% - 24px));
   padding: 12px;
-  max-height: calc(100% - var(--under) - 212px);
-  overflow-y: auto;
+  max-height: calc(100% - var(--under) - 168px);
   z-index: 3;
-  display: grid;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 #notes .line {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+#noteAs {
+  display: flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+#noteAs button {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 13px;
+  color: var(--dim);
+}
+#noteAs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #1b191b;
+}
+#noteAs button:focus-visible {
+  outline-offset: -2px;
+}
+#noteList {
+  flex: 0 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 239, 228, 0.3) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#noteList > * {
+  flex: none;
+}
+#noteList h3 {
+  font: 400 18px/1.2 var(--serif);
+  margin-top: 8px;
+}
+#noteList h3:first-child {
+  margin-top: 0;
+}
+#noteList .empty,
+#noteNote,
+#noteMove summary {
+  color: var(--dim);
+  font-size: 13px;
+}
+#noteNote {
+  overflow-wrap: anywhere;
+}
+#noteNote:empty {
+  display: none;
+}
+.number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #2a1a08;
+  font-size: 12.5px;
+}
+.note {
+  padding: 8px;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.note:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.note .go {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  text-align: left;
+}
+.note .go .said {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#notes small {
+  display: block;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+.note .line {
+  padding-left: 34px;
+}
+.note.done .number {
+  background: rgba(246, 239, 228, 0.25);
+  color: var(--ink);
+}
+.note.done .said {
+  color: var(--dim);
+}
+.note.unread .number {
+  box-shadow: 0 0 0 3px #e5484d;
+}
+.note.unread .said,
+.note.unread .line small {
+  font-weight: 600;
+  color: var(--ink);
+}
+#noteList .head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  background: #211f21;
+  border-radius: 6px;
+}
+#noteList .head h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#noteList > .link {
+  align-self: flex-start;
+}
+#noteList > .said {
+  align-self: flex-start;
+  max-width: 90%;
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 8px 12px 4px;
+  border-radius: 10px 10px 10px 2px;
+  background: rgba(246, 239, 228, 0.1);
+}
+#noteList > .mine {
+  align-self: flex-end;
+  border-radius: 10px 10px 2px 10px;
+  background: rgba(255, 194, 122, 0.2);
+}
+#noteList > .said:has(textarea) {
+  width: 90%;
+}
+#noteList > .said p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#noteList > .said .line {
+  gap: 2px;
+  min-height: 24px;
+}
+#noteList > .said .line small {
+  margin-right: 6px;
+}
+#noteList > .said .icon {
+  width: 30px;
+  height: 30px;
+}
+#noteList > .said .icon svg {
+  width: 16px;
+  height: 16px;
+}
+#noteList > .said .ask {
+  gap: 14px;
+  min-height: 34px;
+}
 #noteForm {
+  flex: none;
   display: grid;
   gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
 }
 #noteAbout {
   font-weight: 600;
@@ -791,8 +968,13 @@ h2 {
   resize: none;
   display: block;
 }
+#noteText {
+  field-sizing: content; /* grows with what you write */
+  max-height: 120px;
+}
 #noteMic,
-#notes .acts button:not(.main):not(.icon),
+.finish,
+#noteMove button,
 .play {
   display: flex;
   align-items: center;
@@ -805,13 +987,25 @@ h2 {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.finish {
+  min-height: 32px;
+  padding: 0 10px 0 7px;
+  font-size: 13px;
+}
+.finish[aria-pressed='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #2a1a08;
+}
 #noteMic svg,
+.finish svg,
 .play svg {
   width: 18px;
   height: 18px;
 }
 #noteMic:hover,
-#notes .acts button:not(.main):hover,
+#noteMove button:hover,
+.finish:not([aria-pressed='true']):hover,
 .play:hover {
   background: rgba(255, 255, 255, 0.08);
 }
@@ -823,106 +1017,38 @@ h2 {
 #noteAdd {
   margin-left: auto;
 }
-#noteList h3 {
-  font: 400 18px/1.2 var(--serif);
-  margin: 10px 0 4px;
+#noteMove {
+  flex: none;
 }
-#noteList h3:first-child {
-  margin-top: 0;
+#noteMove summary {
+  cursor: pointer;
+  min-height: 24px;
 }
-#noteList .empty,
-#noteNote {
-  color: var(--dim);
-  font-size: 13px;
-}
-#noteNote {
-  overflow-wrap: anywhere;
-}
-#noteNote:empty {
-  display: none;
-}
-.note {
-  padding: 8px;
-  border-radius: 8px;
-  display: grid;
-  gap: 6px;
-}
-.note:hover,
-.note.now {
-  background: rgba(255, 255, 255, 0.07);
-}
-.note .go {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 10px;
-  text-align: left;
-}
-.note .go b {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--amber);
-  color: #2a1a08;
-  font-size: 12.5px;
-}
-.note .go span {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.note.done .go b {
-  background: rgba(246, 239, 228, 0.25);
-  color: var(--ink);
-}
-.note.done .go span {
-  color: var(--dim);
-  text-decoration: line-through;
-}
-.note .line {
-  padding-left: 34px;
-}
-.note .ask {
-  padding: 0;
-  gap: 14px;
-  min-height: 38px;
-}
-.note .ask span {
-  flex: 1;
-}
-.note > .link {
-  justify-self: start;
-  margin-left: 34px;
-}
-.note small {
-  white-space: nowrap;
-  color: var(--dim);
-  font-size: 12.5px;
-}
-.note .line .acts {
-  display: flex;
-  margin-left: auto;
-}
-.note .icon[aria-pressed='true'] {
-  color: var(--amber);
-}
-.note .icon svg {
-  width: 18px;
-  height: 18px;
-}
-#notes > .acts {
+#noteMove .acts {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 8px;
+  margin-top: 6px;
 }
-#noteAll {
-  justify-self: start;
+#noteDot {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5484d;
 }
-/* one note by itself, on a small screen */
-#notes.one :is(#noteForm, .note:not(.now), h3:not(.now), #noteNote),
-#notes.one > .acts {
-  display: none;
+/* a small screen: room enough below to see what the note is about */
+@container (max-width: 760px) {
+  #notes {
+    height: max(300px, 100% - var(--under) - 290px); /* always the same, so the spot stays below it */
+    max-height: none;
+  }
+  #noteList {
+    flex: 1;
+  }
 }
 @media (pointer: coarse) {
   #notes textarea {
