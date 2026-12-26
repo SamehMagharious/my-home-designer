@@ -125,7 +125,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "cd4210c4",
+  "version": "27e244fe",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -144,7 +144,8 @@
      "marble",
      "oakbooks",
      "oakwide",
-     "oakplain"
+     "oakplain",
+     "oakshelf"
     ],
     "chandelier": [
      "petals",
@@ -161,6 +162,10 @@
     "stairs": [
      "piano",
      "garden"
+    ],
+    "cupboards": [
+     "modern",
+     "classic"
     ]
    },
    "finishes": {
@@ -182,7 +187,8 @@
     "doors": 4,
     "cabs": 6,
     "brick": 4,
-    "worktop": 6
+    "worktop": 6,
+    "splash": 4
    }
   },
   "first": [
@@ -207,14 +213,14 @@
    "floors/first/data/g_windows_living.bin.gz?v=283dcb39",
    "floors/first/data/g_windows_garden.bin.gz?v=ba762be8",
    "floors/first/data/g_windows_dining.bin.gz?v=fd748481",
-   "floors/first/data/g_ceilings_living.bin.gz?v=e6b47fa9",
+   "floors/first/data/g_ceilings_living.bin.gz?v=0de018c3",
    "floors/first/data/g_ceilings_dining.bin.gz?v=76a7c8de",
    "floors/first/data/g_ceilings_stairs.bin.gz?v=e6a900fd",
-   "floors/first/data/g_ceilings_kitchen.bin.gz?v=8b18b1cd",
-   "floors/first/data/g_ceilings_hall.bin.gz?v=455ca771",
+   "floors/first/data/g_ceilings_hall.bin.gz?v=223b7648",
    "floors/first/data/t_ash_pale.webp?v=1b24baba",
    "floors/first/data/t_ash_pale_n.webp?v=e204eed8",
-   "floors/first/data/g_ceilings_coffee.bin.gz?v=a6e31e6b",
+   "floors/first/data/g_ceilings_coffee.bin.gz?v=5836022c",
+   "floors/first/data/g_ceilings_kitchen.bin.gz?v=ceeffa90",
    "floors/first/data/g_caps.bin.gz?v=85ed4b2a",
    "floors/first/data/g_panels_living.bin.gz?v=ecf0329d",
    "floors/first/data/g_mural.bin.gz?v=5be4f6f9",
@@ -236,15 +242,6 @@
    "floors/first/data/g_doors_kitchen.bin.gz?v=c48025d9",
    "floors/first/data/t_door_wood.webp?v=09f2ad8a",
    "floors/first/data/t_door_wood_n.webp?v=c38d2a9c",
-   "floors/first/data/g_coffee.bin.gz?v=33994d24",
-   "floors/first/data/t_art_small.webp?v=f5a06876",
-   "floors/first/data/t_brick.webp?v=7fcaff1b",
-   "floors/first/data/t_brick_n.webp?v=bf847f8f",
-   "floors/first/data/t_moon_dark.webp?v=c136786a",
-   "floors/first/data/t_moon_dark_n.webp?v=57b96d8c",
-   "floors/first/data/t_moon_white.webp?v=46b7bc19",
-   "floors/first/data/t_moon_white_n.webp?v=d7be18af",
-   "floors/first/data/g_island.bin.gz?v=43af2b92",
    "floors/first/data/g_garden.bin.gz?v=7bf36394",
    "floors/first/data/t_floor_grass.webp?v=d78a00d2",
    "floors/first/data/t_floor_grass_n.webp?v=3cc1187a",
@@ -254,6 +251,21 @@
    "floors/first/data/t_leaf_ivy_n.webp?v=12c45ab9",
    "floors/first/data/t_leaf_long.webp?v=e0ffa911",
    "floors/first/data/t_leaf_long_n.webp?v=9fccbd03",
+   "floors/first/data/g_coffee.bin.gz?v=8b3e75ee",
+   "floors/first/data/t_art_mist.webp?v=4828f01b",
+   "floors/first/data/t_ash_light.webp?v=b157ecf0",
+   "floors/first/data/t_ash_light_n.webp?v=a0e89071",
+   "floors/first/data/t_brick.webp?v=4d8f815d",
+   "floors/first/data/t_brick_n.webp?v=acbfbb21",
+   "floors/first/data/t_moon_dark.webp?v=c945111f",
+   "floors/first/data/t_moon_dark_n.webp?v=269a91fd",
+   "floors/first/data/t_moon_white.webp?v=4b49e64d",
+   "floors/first/data/t_moon_white_n.webp?v=8e73c242",
+   "floors/first/data/t_inkspot.webp?v=40332048",
+   "floors/first/data/g_island.bin.gz?v=b551ca76",
+   "floors/first/data/g_stools.bin.gz?v=3f66e1ca",
+   "floors/first/data/t_denim.webp?v=ed619026",
+   "floors/first/data/t_denim_n.webp?v=d31c9d45",
    "floors/first/data/g_rug_living.bin.gz?v=755fbac6",
    "floors/first/data/t_rug_wave.webp?v=8b848c53",
    "floors/first/data/t_rug_wave_n.webp?v=a6577b01",
@@ -263,7 +275,6 @@
    "floors/first/data/t_boucle_n.webp?v=e070134b",
    "floors/first/data/g_rug_dining.bin.gz?v=362b8659",
    "floors/first/data/g_dining_oval.bin.gz?v=3ffb6b75",
-   "floors/first/data/g_stools.bin.gz?v=86f3147d",
    "floors/first/data/g_console.bin.gz?v=7327964d",
    "floors/first/data/t_malachite.webp?v=20fa9e8d",
    "floors/first/data/g_hall_mirror.bin.gz?v=0cbd2c1f",
@@ -276,7 +287,7 @@
    "floors/first/data/g_sconce_tubes_living.bin.gz?v=a31c5125",
    "floors/first/data/g_sconce_tubes_dining.bin.gz?v=9cffb777",
    "floors/first/data/g_hall_sconces.bin.gz?v=a1f62d61",
-   "floors/first/data/g_kitchen.bin.gz?v=7d33d572",
+   "floors/first/data/g_kitchen.bin.gz?v=f735e8dc",
    "floors/first/data/t_marble_kit.webp?v=8c6799cf",
    "floors/first/data/t_walnut_grey.webp?v=0d41f9e1",
    "floors/first/data/t_walnut_grey_n.webp?v=b94d1b67",
@@ -307,13 +318,13 @@
    "floors/first/data/t_stone.webp?v=92670384",
    "floors/first/data/t_stone_n.webp?v=668f640c",
    "floors/first/data/t_books.webp?v=efabd32d",
-   "floors/first/data/g_coffee_lamp.bin.gz?v=8f265087",
+   "floors/first/data/g_coffee_lamp.bin.gz?v=cb24d1ac",
    "floors/first/data/g_stair_wall.bin.gz?v=5ebdffc9",
    "floors/first/data/g_stairs_piano.bin.gz?v=5a26d2bd",
    "floors/first/data/g_hall_slats.bin.gz?v=0e8a7a92",
    "floors/first/data/g_street_door.bin.gz?v=15c12e07",
    "floors/first/data/g_laundry.bin.gz?v=43eb6e4a",
-   "floors/first/data/light__base__day.pack?v=afa92d42"
+   "floors/first/data/light__base__day.pack?v=4ea1fee4"
   ],
   "lists": {},
   "rooms": [

@@ -208,20 +208,27 @@
    "zones": [
     "Kitchen"
    ],
-   "options": [],
+   "options": [
+    "cupboards"
+   ],
    "finishes": [
     "kitchen",
     "doors",
     "wall",
     "floor",
-    "worktop"
+    "worktop",
+    "splash"
    ],
    "objects": {
+    "Cupboards": {
+     "cupboards": "Design",
+     "kitchen": "Colour"
+    },
     "Countertop": {
      "worktop": "Colour"
     },
-    "Cupboards": {
-     "kitchen": "Colour"
+    "Counter wall": {
+     "splash": "Marble or brick"
     },
     "Doors and kitchen wood": {
      "doors": "Colour"
