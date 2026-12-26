@@ -2,7 +2,7 @@
  {
   "id": "roof",
   "title": "Roof",
-  "version": "1ecfdc6a",
+  "version": "efcca95f",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -18,6 +18,11 @@
      "water",
      "dining",
      "rocks"
+    ],
+    "backdrop": [
+     "ivy",
+     "pots",
+     "hedge"
     ],
     "tv": [
      "98",

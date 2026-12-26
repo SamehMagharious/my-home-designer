@@ -101,7 +101,8 @@
     "Water corner"
    ],
    "options": [
-    "terrace"
+    "terrace",
+    "backdrop"
    ],
    "finishes": [
     "seats",
@@ -116,6 +117,9 @@
      "terrace": "Layout",
      "seats": "Fabric colour",
      "accent": "Cushion colour"
+    },
+    "Plant wall": {
+     "backdrop": "Style"
     },
     "Water feature": {
      "stone": "Stone colour"
