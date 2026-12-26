@@ -120,7 +120,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "7db65afe",
+  "version": "cd4210c4",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -168,6 +168,8 @@
     "rug": 5,
     "mural": 3,
     "wood": 5,
+    "console": 6,
+    "fireconsole": 6,
     "metal": 5,
     "stone": 5,
     "steps": 4,

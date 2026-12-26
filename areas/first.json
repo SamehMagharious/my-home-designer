@@ -19,6 +19,8 @@
     "drapes",
     "rug",
     "wood",
+    "console",
+    "fireconsole",
     "mural",
     "metal",
     "wall",
@@ -33,7 +35,9 @@
     },
     "TV wall": {
      "tvwall": "Layout",
-     "wood": "Wood colour"
+     "wood": "Wood colour",
+     "console": "Console colour",
+     "fireconsole": "Console colour"
     },
     "Lamps": {
      "chandelier": "Chandelier",
