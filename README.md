@@ -1,6 +1,6 @@
 # My Home Designer
 
-Walk through a home in 3D and try designs, finishes and colours on every floor, by day, dusk or night.
+Walk through a home in 3D and try designs, finishes and colours on every floor, by day or night.
 
 **Open it:** https://samehmagharious.github.io/my-home-designer/
 

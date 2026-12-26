@@ -2,7 +2,7 @@
  {
   "id": "roof",
   "title": "Roof",
-  "version": "103086d9",
+  "version": "f83c5a55",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -51,7 +51,7 @@
    }
   },
   "first": [
-   "floors/roof/data/pano__dusk.webp?v=9e3daa07",
+   "floors/roof/data/pano__day.webp?v=d3c5aeef",
    "floors/roof/data/g_shell_kitchen.bin.gz?v=6df18347",
    "floors/roof/data/t_grey.webp?v=8d35b3b3",
    "floors/roof/data/t_grey_n.webp?v=322ff143",
@@ -118,14 +118,14 @@
    "floors/roof/data/g_terrace_armchair.bin.gz?v=70a48a77",
    "floors/roof/data/g_string_lights.bin.gz?v=a5e87f12",
    "floors/roof/data/g_neighbours.bin.gz?v=3d1b3ebd",
-   "floors/roof/data/light__base__dusk.pack?v=9cb4a340"
+   "floors/roof/data/light__base__day.pack?v=bcbbedca"
   ],
   "lists": {}
  },
  {
   "id": "first",
   "title": "First floor",
-  "version": "27e244fe",
+  "version": "e73cdf4e",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -251,7 +251,7 @@
    "floors/first/data/t_leaf_ivy_n.webp?v=12c45ab9",
    "floors/first/data/t_leaf_long.webp?v=e0ffa911",
    "floors/first/data/t_leaf_long_n.webp?v=9fccbd03",
-   "floors/first/data/g_coffee.bin.gz?v=8b3e75ee",
+   "floors/first/data/g_coffee.bin.gz?v=7e81aa13",
    "floors/first/data/t_art_mist.webp?v=4828f01b",
    "floors/first/data/t_ash_light.webp?v=b157ecf0",
    "floors/first/data/t_ash_light_n.webp?v=a0e89071",
@@ -324,7 +324,7 @@
    "floors/first/data/g_hall_slats.bin.gz?v=0e8a7a92",
    "floors/first/data/g_street_door.bin.gz?v=15c12e07",
    "floors/first/data/g_laundry.bin.gz?v=43eb6e4a",
-   "floors/first/data/light__base__day.pack?v=4ea1fee4"
+   "floors/first/data/light__base__day.pack?v=05a28ffd"
   ],
   "lists": {},
   "rooms": [
@@ -341,7 +341,7 @@
  {
   "id": "second",
   "title": "Second floor",
-  "version": "c1c0a799",
+  "version": "851fa7a0",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -547,14 +547,14 @@
    "floors/second/data/t_rug_lines_n.webp?v=d2815934",
    "floors/second/data/g_s_lamp.bin.gz?v=c0579893",
    "floors/second/data/g_s_drapes.bin.gz?v=927ab8c6",
-   "floors/second/data/light__base__day.pack?v=d70e1701"
+   "floors/second/data/light__base__day.pack?v=e2ee1af9"
   ],
   "lists": {}
  },
  {
   "id": "garden",
   "title": "Backyard",
-  "version": "6bf3b0dd",
+  "version": "ab8063a8",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -626,7 +626,7 @@
    "floors/garden/data/t_oakwood.webp?v=0979c8cc",
    "floors/garden/data/t_oakwood_n.webp?v=0ffa6ff2",
    "floors/garden/data/g_hanging_chair.bin.gz?v=4e35fcbe",
-   "floors/garden/data/light__base__day.pack?v=61f60257"
+   "floors/garden/data/light__base__day.pack?v=963c7316"
   ],
   "lists": {},
   "partOf": "first",
