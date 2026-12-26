@@ -49,6 +49,7 @@
  "living_wall": "Wall panels, living area",
  "living_tv": "TV, living area",
  "living_drapes": "Curtains, living area",
+ "living_drapes_day": "Curtains, living area",
  "living_seats": "Seating, living area",
  "chand_rods": "Chandelier, living area",
  "chand_hoops": "Chandelier, living area",
@@ -62,6 +63,7 @@
  "mbench": "Bench and rug, master bedroom",
  "mchandelier": "Chandelier, master bedroom",
  "mdrapes": "Curtains, master bedroom",
+ "mdrapes_day": "Curtains, master bedroom",
  "msitting": "Sitting corner, master bedroom",
  "mvanity": "Dressing table, master bedroom",
  "mtv": "TV wall, master bedroom",
@@ -83,6 +85,7 @@
  "l_chairs": "Chairs, larger room",
  "l_lamp": "Lamp, larger room",
  "l_drapes": "Curtains, larger room",
+ "l_drapes_day": "Curtains, larger room",
  "s_mural": "Forest mural, smaller room",
  "s_beds": "Beds, smaller room",
  "s_wardrobe": "Wardrobe, smaller room",
@@ -90,5 +93,6 @@
  "s_chairs": "Chairs, smaller room",
  "s_rug": "Rug, smaller room",
  "s_lamp": "Lamp, smaller room",
- "s_drapes": "Curtains, smaller room"
+ "s_drapes": "Curtains, smaller room",
+ "s_drapes_day": "Curtains, smaller room"
 }

@@ -125,7 +125,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "e73cdf4e",
+  "version": "8bc47bf5",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -228,14 +228,14 @@
    "floors/first/data/g_panels_dining.bin.gz?v=ee7a5b5b",
    "floors/first/data/g_picture_sea.bin.gz?v=c3473f81",
    "floors/first/data/t_art_sea.webp?v=b9358e0b",
-   "floors/first/data/g_sheers_living.bin.gz?v=9a251041",
-   "floors/first/data/g_sheers_dining.bin.gz?v=391c3517",
-   "floors/first/data/g_drapes_living.bin.gz?v=52b35f8f",
+   "floors/first/data/g_sheers_day_living.bin.gz?v=4b3acca6",
+   "floors/first/data/g_sheers_day_dining.bin.gz?v=74135ce9",
+   "floors/first/data/g_drapes_day_living.bin.gz?v=76a1ebdf",
    "floors/first/data/t_linen.webp?v=cfe738e1",
    "floors/first/data/t_linen_n.webp?v=87a62d8d",
    "floors/first/data/t_velvet.webp?v=7394f186",
    "floors/first/data/t_velvet_n.webp?v=0b0e4194",
-   "floors/first/data/g_drapes_dining.bin.gz?v=0d65b0f0",
+   "floors/first/data/g_drapes_day_dining.bin.gz?v=d4d7eae5",
    "floors/first/data/g_stairs.bin.gz?v=b3675013",
    "floors/first/data/t_pietra.webp?v=af03d96a",
    "floors/first/data/g_platform.bin.gz?v=22cf4f85",
@@ -324,7 +324,7 @@
    "floors/first/data/g_hall_slats.bin.gz?v=0e8a7a92",
    "floors/first/data/g_street_door.bin.gz?v=15c12e07",
    "floors/first/data/g_laundry.bin.gz?v=43eb6e4a",
-   "floors/first/data/light__base__day.pack?v=05a28ffd"
+   "floors/first/data/light__base__day.pack?v=a86a6d61"
   ],
   "lists": {},
   "rooms": [
@@ -341,7 +341,7 @@
  {
   "id": "second",
   "title": "Second floor",
-  "version": "851fa7a0",
+  "version": "e0f07ba5",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -405,7 +405,7 @@
    }
   },
   "first": [
-   "floors/second/data/pano__day.webp?v=5b942496",
+   "floors/second/data/pano__day.webp?v=beb25977",
    "floors/second/data/g_floor_master.bin.gz?v=d34eb55e",
    "floors/second/data/t_floor_plank.webp?v=82f9c872",
    "floors/second/data/t_floor_plank_n.webp?v=4b88316c",
@@ -470,7 +470,7 @@
    "floors/second/data/g_corridor.bin.gz?v=0e8f006b",
    "floors/second/data/g_living_wall.bin.gz?v=c803f058",
    "floors/second/data/g_living_tv.bin.gz?v=3a68a838",
-   "floors/second/data/g_living_drapes.bin.gz?v=0ace621f",
+   "floors/second/data/g_living_drapes_day.bin.gz?v=9ee57552",
    "floors/second/data/t_linen.webp?v=cfe738e1",
    "floors/second/data/t_linen_n.webp?v=87a62d8d",
    "floors/second/data/g_living_seats.bin.gz?v=6b106041",
@@ -493,14 +493,14 @@
    "floors/second/data/g_mside.bin.gz?v=387b367d",
    "floors/second/data/t_oak_grey.webp?v=057a6a6b",
    "floors/second/data/t_oak_grey_n.webp?v=ec83ead1",
-   "floors/second/data/g_mlamps.bin.gz?v=a49014bb",
+   "floors/second/data/g_mlamps.bin.gz?v=ae07c830",
    "floors/second/data/g_mbench.bin.gz?v=3996edcd",
    "floors/second/data/t_rug_wave.webp?v=8b848c53",
    "floors/second/data/t_rug_wave_n.webp?v=a6577b01",
    "floors/second/data/t_herring.webp?v=b18ef7a2",
    "floors/second/data/t_herring_n.webp?v=cfec825c",
    "floors/second/data/g_mchandelier.bin.gz?v=acc9b205",
-   "floors/second/data/g_mdrapes.bin.gz?v=3ebbfd28",
+   "floors/second/data/g_mdrapes_day.bin.gz?v=b9e806e3",
    "floors/second/data/g_msitting.bin.gz?v=6d14a020",
    "floors/second/data/t_marble.webp?v=c9deff14",
    "floors/second/data/g_mvanity.bin.gz?v=d0885605",
@@ -531,7 +531,7 @@
    "floors/second/data/t_crosses_n.webp?v=a0bfee1f",
    "floors/second/data/g_l_chairs.bin.gz?v=4eba95a0",
    "floors/second/data/g_l_lamp.bin.gz?v=d7bf0323",
-   "floors/second/data/g_l_drapes.bin.gz?v=39767a6c",
+   "floors/second/data/g_l_drapes_day.bin.gz?v=dcabeb12",
    "floors/second/data/g_s_mural.bin.gz?v=448bd109",
    "floors/second/data/t_forest.webp?v=01a33afd",
    "floors/second/data/g_s_beds.bin.gz?v=ddcf8b81",
@@ -546,8 +546,8 @@
    "floors/second/data/t_rug_lines.webp?v=a22f27e2",
    "floors/second/data/t_rug_lines_n.webp?v=d2815934",
    "floors/second/data/g_s_lamp.bin.gz?v=c0579893",
-   "floors/second/data/g_s_drapes.bin.gz?v=927ab8c6",
-   "floors/second/data/light__base__day.pack?v=e2ee1af9"
+   "floors/second/data/g_s_drapes_day.bin.gz?v=15633918",
+   "floors/second/data/light__base__day.pack?v=0d0deebc"
   ],
   "lists": {}
  },
