@@ -2,7 +2,7 @@
  {
   "id": "roof",
   "title": "Roof",
-  "version": "efcca95f",
+  "version": "103086d9",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -27,6 +27,11 @@
     "tv": [
      "98",
      "85"
+    ],
+    "tvback": [
+     "plain",
+     "stone",
+     "slats"
     ]
    },
    "finishes": {
@@ -79,10 +84,10 @@
    "floors/roof/data/g_tile_wall.bin.gz?v=f273dd48",
    "floors/roof/data/g_pergola.bin.gz?v=907c8e24",
    "floors/roof/data/g_sheers.bin.gz?v=70e43d00",
-   "floors/roof/data/g_sofa.bin.gz?v=18452007",
+   "floors/roof/data/g_sofa.bin.gz?v=8298c812",
    "floors/roof/data/t_stripe.webp?v=1e23a871",
    "floors/roof/data/g_tray_table.bin.gz?v=8e968c38",
-   "floors/roof/data/g_hanging_bed.bin.gz?v=916a31cc",
+   "floors/roof/data/g_hanging_bed.bin.gz?v=83012a73",
    "floors/roof/data/t_spots.webp?v=867912a4",
    "floors/roof/data/g_fire_box.bin.gz?v=5818cffb",
    "floors/roof/data/g_lounge_lanterns.bin.gz?v=fa603cbb",
@@ -93,12 +98,12 @@
    "floors/roof/data/g_kitchen.bin.gz?v=1a16d25f",
    "floors/roof/data/t_greystone.webp?v=a3e5fff4",
    "floors/roof/data/t_greystone_n.webp?v=ff554a6b",
-   "floors/roof/data/g_bar.bin.gz?v=72cb9232",
+   "floors/roof/data/g_bar.bin.gz?v=16038a6d",
    "floors/roof/data/t_panel.webp?v=192c435d",
    "floors/roof/data/t_panel_n.webp?v=4121e91a",
    "floors/roof/data/g_stools.bin.gz?v=0c77bed9",
    "floors/roof/data/g_kitchen_light.bin.gz?v=1194da66",
-   "floors/roof/data/g_tv_wall.bin.gz?v=7f7458dd",
+   "floors/roof/data/g_tv_wall.bin.gz?v=7725c3be",
    "floors/roof/data/g_tv_98.bin.gz?v=8229578c",
    "floors/roof/data/t_tv.webp?v=83c829d7",
    "floors/roof/data/g_passage_lights.bin.gz?v=56d0cc85",
@@ -113,7 +118,7 @@
    "floors/roof/data/g_terrace_armchair.bin.gz?v=70a48a77",
    "floors/roof/data/g_string_lights.bin.gz?v=a5e87f12",
    "floors/roof/data/g_neighbours.bin.gz?v=3d1b3ebd",
-   "floors/roof/data/light__base__dusk.pack?v=92d6b7c5"
+   "floors/roof/data/light__base__dusk.pack?v=9cb4a340"
   ],
   "lists": {}
  },
