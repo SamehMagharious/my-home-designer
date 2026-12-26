@@ -1,4 +1,4 @@
-// Keeps the floors on this device, so a second visit opens at once. Build acb8db61
+// Keeps the floors on this device, so a second visit opens at once. Build 60ce1d05
 const BOX = 'home-designer';
 addEventListener('install', () => skipWaiting());
 addEventListener('activate', (e) =>

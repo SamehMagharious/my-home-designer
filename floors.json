@@ -114,7 +114,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "e7dd29f7",
+  "version": "7db65afe",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -132,7 +132,8 @@
      "oak",
      "marble",
      "oakbooks",
-     "oakwide"
+     "oakwide",
+     "oakplain"
     ],
     "chandelier": [
      "petals",
