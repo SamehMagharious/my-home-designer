@@ -2,7 +2,7 @@
  {
   "id": "roof",
   "title": "Roof",
-  "version": "b875685c",
+  "version": "1ecfdc6a",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -16,7 +16,8 @@
      "green",
      "corner",
      "water",
-     "dining"
+     "dining",
+     "rocks"
     ],
     "tv": [
      "98",
@@ -107,7 +108,7 @@
    "floors/roof/data/g_terrace_armchair.bin.gz?v=70a48a77",
    "floors/roof/data/g_string_lights.bin.gz?v=a5e87f12",
    "floors/roof/data/g_neighbours.bin.gz?v=3d1b3ebd",
-   "floors/roof/data/light__base__dusk.pack?v=6d63d5c3"
+   "floors/roof/data/light__base__dusk.pack?v=92d6b7c5"
   ],
   "lists": {}
  },
