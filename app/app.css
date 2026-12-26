@@ -106,6 +106,7 @@ svg {
 #tools,
 #designs,
 #share,
+#notes,
 #rooms,
 #guest,
 #progress,
@@ -245,7 +246,8 @@ svg {
 .clean #top,
 .clean #side,
 .clean #designs,
-.clean #share {
+.clean #share,
+.clean #notes {
   display: none;
 }
 #designs {
@@ -319,6 +321,7 @@ svg {
 }
 #saveForm input,
 #ask textarea,
+#notes textarea,
 .rename {
   min-width: 0;
   flex: 1;
@@ -758,6 +761,174 @@ h2 {
 #shareSave:has(+ [hidden]) {
   grid-column: 1/-1;
 }
+#notes {
+  position: absolute;
+  top: var(--under);
+  right: 12px;
+  width: min(360px, calc(100% - 24px));
+  padding: 12px;
+  max-height: calc(100% - var(--under) - 212px);
+  overflow-y: auto;
+  z-index: 3;
+  display: grid;
+  gap: 12px;
+}
+#notes .line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#noteForm {
+  display: grid;
+  gap: 8px;
+}
+#noteAbout {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#notes textarea {
+  width: 100%;
+  resize: none;
+  display: block;
+}
+#noteMic,
+#notes .acts button:not(.main):not(.icon),
+.play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#noteMic svg,
+.play svg {
+  width: 18px;
+  height: 18px;
+}
+#noteMic:hover,
+#notes .acts button:not(.main):hover,
+.play:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+#noteMic[aria-pressed='true'] {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+#noteAdd {
+  margin-left: auto;
+}
+#noteList h3 {
+  font: 400 18px/1.2 var(--serif);
+  margin: 10px 0 4px;
+}
+#noteList h3:first-child {
+  margin-top: 0;
+}
+#noteList .empty,
+#noteNote {
+  color: var(--dim);
+  font-size: 13px;
+}
+#noteNote {
+  overflow-wrap: anywhere;
+}
+#noteNote:empty {
+  display: none;
+}
+.note {
+  padding: 8px;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+}
+.note:hover,
+.note.now {
+  background: rgba(255, 255, 255, 0.07);
+}
+.note .go {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  text-align: left;
+}
+.note .go b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #2a1a08;
+  font-size: 12.5px;
+}
+.note .go span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.note.done .go b {
+  background: rgba(246, 239, 228, 0.25);
+  color: var(--ink);
+}
+.note.done .go span {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.note .line {
+  padding-left: 34px;
+}
+.note .ask {
+  padding: 0;
+  gap: 14px;
+  min-height: 38px;
+}
+.note .ask span {
+  flex: 1;
+}
+.note > .link {
+  justify-self: start;
+  margin-left: 34px;
+}
+.note small {
+  white-space: nowrap;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+.note .line .acts {
+  display: flex;
+  margin-left: auto;
+}
+.note .icon[aria-pressed='true'] {
+  color: var(--amber);
+}
+.note .icon svg {
+  width: 18px;
+  height: 18px;
+}
+#notes > .acts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+#noteAll {
+  justify-self: start;
+}
+/* one note by itself, on a small screen */
+#notes.one :is(#noteForm, .note:not(.now), h3:not(.now), #noteNote),
+#notes.one > .acts {
+  display: none;
+}
+@media (pointer: coarse) {
+  #notes textarea {
+    font-size: 16px; /* an iPhone enlarges the page for smaller words */
+  }
+}
 #guest {
   padding: 12px;
   width: 268px;
@@ -852,9 +1023,6 @@ h2 {
   }
   #tools button {
     padding: 0 5px;
-  }
-  #tools:not(:has(#openChat:not([hidden]))) button {
-    padding: 0 7px;
   }
   #room {
     padding: 0 8px 0 12px;
