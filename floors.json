@@ -114,7 +114,7 @@
  {
   "id": "first",
   "title": "First floor",
-  "version": "cb2d1d25",
+  "version": "e7dd29f7",
   "ready": true,
   "canUndo": false,
   "has": {
@@ -130,7 +130,9 @@
     ],
     "tvwall": [
      "oak",
-     "marble"
+     "marble",
+     "oakbooks",
+     "oakwide"
     ],
     "chandelier": [
      "petals",
